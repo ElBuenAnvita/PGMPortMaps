@@ -1,0 +1,2652 @@
+<map proto="1.5.0">
+<!-- Created by ElBuenAnvita, built upon work by Cazadorian, _Pear and ElectroidFilms -->
+<version>1.0.0</version>
+<name>Tiki</name>
+<objective>Destroy the enemy teams' egg and eliminate them before they get to yours.</objective>
+<gamemode>bedwars</gamemode>
+<game>EggWars</game>
+<created>2026-01-09</created>
+<respawn auto="true" delay="5s"/>
+<time>50m</time>
+<authors>
+    <author contribution="Original map">MineLC Build Team</author> <!-- Unknown exact players :( -->
+    <author uuid="a0959060-0a7c-40a1-8e3c-ceb2a4a31867" contribution="Layout, XML"/> <!-- ElBuenAnvita -->
+</authors>
+<blitz filter="blitz-conditions" join-filter="joining-filter" scoreboard-filter="blitz-conditions">
+    <lives>1</lives>
+    <broadcastLives>false</broadcastLives>
+</blitz>
+<kits>
+    <kit id="default" reset-ender-pearls="true">
+        <effect duration="4s" amplifier="5">damage_resistance</effect>
+    </kit>
+	<kit id="fireball" deduct-items="false">
+        <item projectile="throwable-fireball" grenade="true" grenade-power="1.15" material="fireball" name="`rFireball"/>
+    </kit>
+</kits>
+<actions>
+	<action id="sudden-death" expose="true" filter="sudden-death-unstarted" scope="match">
+        <set var="sudden_death_variable" value="1"/>
+    </action>
+	<trigger action="sudden-death" scope="match">
+        <filter>
+            <time>29m</time>
+        </filter>
+    </trigger>
+	<trigger scope="match">
+        <filter>
+            <after message="`cSudden Death `rwill Begin In {0}" duration="60s" filter="sudden-death-counting"/>
+        </filter>
+        <action>
+            <message id="sudden-death-title" fade-in="0.5s" stay="2s" fade-out="0.5s">
+                <title>`cSUDDEN `cDEATH!</title>
+                <subtitle>`fYou `fcan `fno `flonger `frespawn.</subtitle>
+            </message>
+            <set var="sudden_death_variable" value="2"/>
+            <fill region="team-eggs" material="air" events="true"/>
+        </action>
+    </trigger>
+	<message id="destroy-title" fade-in="0.5s" stay="2s" fade-out="0.5s">
+        <title>`cEGG `cDESTROYED!</title>
+        <subtitle>`fYou `fcan `fno `flonger `frespawn.</subtitle>
+    </message>
+	<trigger filter="egg-destroy-message" trigger="destroy-title" scope="player"/>
+	<!-- sets -->
+	<action id="upg-team_blue_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_blue_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_blue_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_blue_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_blue_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_blue_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_blue_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_blue_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_blue_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_blue_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_blue_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_blue_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_blue_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_blue_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_cyan_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_cyan_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_cyan_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_cyan_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_cyan_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_cyan_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_cyan_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_cyan_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_cyan_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_cyan_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_cyan_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_cyan_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_cyan_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_gray_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_gray_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_gray_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_gray_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_gray_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_gray_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_gray_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_gray_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_gray_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_gray_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_gray_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_gray_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_gray_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_green_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_green_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_green_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_green_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_green_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_green_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_green_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_green_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_green_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_green_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_green_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_green_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_green_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_lime_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_lime_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_lime_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_lime_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_lime_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_lime_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_lime_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_lime_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_lime_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_lime_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_lime_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_lime_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_lime_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_orange_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_orange_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_orange_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_orange_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_orange_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_orange_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_orange_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_orange_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_orange_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_orange_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_orange_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_orange_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_orange_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_pink_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_pink_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_pink_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_pink_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_pink_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_pink_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_pink_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_pink_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_pink_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_pink_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_pink_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_pink_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_pink_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_purple_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_purple_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_purple_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_purple_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_purple_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_purple_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_purple_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_purple_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_purple_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_purple_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_purple_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_purple_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_purple_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_red_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_red_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_red_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_red_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_red_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_red_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_red_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_red_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_red_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_red_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_red_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_red_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_red_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_silver_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_silver_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_silver_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_silver_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_silver_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_silver_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_silver_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_silver_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_silver_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_silver_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_silver_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_silver_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_silver_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_white_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_white_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_white_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_white_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_white_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_white_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_white_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_white_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_white_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_white_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_white_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_white_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_white_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_diamond_1-lvl1" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 1`7."/>
+        <set var="team_yellow_diamond_1" value="1"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_diamond_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_yellow_diamond_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_diamond_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lDiamond Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_yellow_diamond_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_gold_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_yellow_gold_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_gold_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_yellow_gold_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_gold_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lGold Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_yellow_gold_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_iron_1-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_yellow_iron_1" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_iron_1-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_yellow_iron_1" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_iron_1-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #1`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_yellow_iron_1" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_iron_2-lvl2" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 2`7."/>
+        <set var="team_yellow_iron_2" value="2"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_iron_2-lvl3" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 3`7."/>
+        <set var="team_yellow_iron_2" value="3"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+    <action id="upg-team_yellow_iron_2-lvl4" scope="match">
+        <message text="`7This team's base `f`lIron Generator #2`7 was upgraded to `fLevel 4`7."/>
+        <set var="team_yellow_iron_2" value="4"/>
+        <sound key="entity.player.levelup" volume="1" pitch="1"/>
+    </action>
+</actions>
+<variables>
+	<variable id="sudden_death_variable" scope="match"/>
+	<!-- Generators -->
+	<!-- Team generators -->
+    <variable id="team_blue_diamond_1" scope="match" default="0"/>
+    <variable id="team_blue_gold_1" scope="match" default="1"/>
+    <variable id="team_blue_iron_1" scope="match" default="1"/>
+    <variable id="team_blue_iron_2" scope="match" default="1"/>
+    <variable id="team_cyan_diamond_1" scope="match" default="0"/>
+    <variable id="team_cyan_gold_1" scope="match" default="1"/>
+    <variable id="team_cyan_iron_1" scope="match" default="1"/>
+    <variable id="team_cyan_iron_2" scope="match" default="1"/>
+    <variable id="team_gray_diamond_1" scope="match" default="0"/>
+    <variable id="team_gray_gold_1" scope="match" default="1"/>
+    <variable id="team_gray_iron_1" scope="match" default="1"/>
+    <variable id="team_gray_iron_2" scope="match" default="1"/>
+    <variable id="team_green_diamond_1" scope="match" default="0"/>
+    <variable id="team_green_gold_1" scope="match" default="1"/>
+    <variable id="team_green_iron_1" scope="match" default="1"/>
+    <variable id="team_green_iron_2" scope="match" default="1"/>
+    <variable id="team_lime_diamond_1" scope="match" default="0"/>
+    <variable id="team_lime_gold_1" scope="match" default="1"/>
+    <variable id="team_lime_iron_1" scope="match" default="1"/>
+    <variable id="team_lime_iron_2" scope="match" default="1"/>
+    <variable id="team_orange_diamond_1" scope="match" default="0"/>
+    <variable id="team_orange_gold_1" scope="match" default="1"/>
+    <variable id="team_orange_iron_1" scope="match" default="1"/>
+    <variable id="team_orange_iron_2" scope="match" default="1"/>
+    <variable id="team_pink_diamond_1" scope="match" default="0"/>
+    <variable id="team_pink_gold_1" scope="match" default="1"/>
+    <variable id="team_pink_iron_1" scope="match" default="1"/>
+    <variable id="team_pink_iron_2" scope="match" default="1"/>
+    <variable id="team_purple_diamond_1" scope="match" default="0"/>
+    <variable id="team_purple_gold_1" scope="match" default="1"/>
+    <variable id="team_purple_iron_1" scope="match" default="1"/>
+    <variable id="team_purple_iron_2" scope="match" default="1"/>
+    <variable id="team_red_diamond_1" scope="match" default="0"/>
+    <variable id="team_red_gold_1" scope="match" default="1"/>
+    <variable id="team_red_iron_1" scope="match" default="1"/>
+    <variable id="team_red_iron_2" scope="match" default="1"/>
+    <variable id="team_silver_diamond_1" scope="match" default="0"/>
+    <variable id="team_silver_gold_1" scope="match" default="1"/>
+    <variable id="team_silver_iron_1" scope="match" default="1"/>
+    <variable id="team_silver_iron_2" scope="match" default="1"/>
+    <variable id="team_white_diamond_1" scope="match" default="0"/>
+    <variable id="team_white_gold_1" scope="match" default="1"/>
+    <variable id="team_white_iron_1" scope="match" default="1"/>
+    <variable id="team_white_iron_2" scope="match" default="1"/>
+    <variable id="team_yellow_diamond_1" scope="match" default="0"/>
+    <variable id="team_yellow_gold_1" scope="match" default="1"/>
+    <variable id="team_yellow_iron_1" scope="match" default="1"/>
+    <variable id="team_yellow_iron_2" scope="match" default="1"/>
+	<!-- Global (Middle) generators -->
+	<variable id="global_generator" scope="match" default="1"/>
+</variables>
+<filters>
+	<!-- Resource generator upgrades (global) -->
+	<variable id="global-generator-lv1" var="global_generator">1</variable>
+	<variable id="global-generator-lv2" var="global_generator">2</variable>
+	<variable id="global-generator-lv3" var="global_generator">3</variable>
+	<!-- Resource generator upgrades (teams) -->
+	    <variable id="spawner-team_blue_diamond_1-lvl1" var="team_blue_diamond_1">1</variable>
+    <variable id="spawner-team_blue_diamond_1-lvl2" var="team_blue_diamond_1">2</variable>
+    <variable id="spawner-team_blue_diamond_1-lvl3" var="team_blue_diamond_1">3</variable>
+    <all id="shop-team_blue_diamond_1-lvl1">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_blue_diamond_1-lvl2">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_blue_diamond_1-lvl3">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_blue_gold_1-lvl1" var="team_blue_gold_1">1</variable>
+    <variable id="spawner-team_blue_gold_1-lvl2" var="team_blue_gold_1">2</variable>
+    <variable id="spawner-team_blue_gold_1-lvl3" var="team_blue_gold_1">3</variable>
+    <variable id="spawner-team_blue_gold_1-lvl4" var="team_blue_gold_1">4</variable>
+    <all id="shop-team_blue_gold_1-lvl2">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_gold_1">1</variable>
+    </all>
+    <all id="shop-team_blue_gold_1-lvl3">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_gold_1">2</variable>
+    </all>
+    <all id="shop-team_blue_gold_1-lvl4">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_blue_iron_1-lvl1" var="team_blue_iron_1">1</variable>
+    <variable id="spawner-team_blue_iron_1-lvl2" var="team_blue_iron_1">2</variable>
+    <variable id="spawner-team_blue_iron_1-lvl3" var="team_blue_iron_1">3</variable>
+    <variable id="spawner-team_blue_iron_1-lvl4" var="team_blue_iron_1">4</variable>
+    <all id="shop-team_blue_iron_1-lvl2">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_iron_1">1</variable>
+    </all>
+    <all id="shop-team_blue_iron_1-lvl3">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_iron_1">2</variable>
+    </all>
+    <all id="shop-team_blue_iron_1-lvl4">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_blue_iron_2-lvl1" var="team_blue_iron_2">1</variable>
+    <variable id="spawner-team_blue_iron_2-lvl2" var="team_blue_iron_2">2</variable>
+    <variable id="spawner-team_blue_iron_2-lvl3" var="team_blue_iron_2">3</variable>
+    <variable id="spawner-team_blue_iron_2-lvl4" var="team_blue_iron_2">4</variable>
+    <all id="shop-team_blue_iron_2-lvl2">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_iron_2">1</variable>
+    </all>
+    <all id="shop-team_blue_iron_2-lvl3">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_iron_2">2</variable>
+    </all>
+    <all id="shop-team_blue_iron_2-lvl4">
+        <region id="team-blue-base"/>
+        <variable var="team_blue_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_cyan_diamond_1-lvl1" var="team_cyan_diamond_1">1</variable>
+    <variable id="spawner-team_cyan_diamond_1-lvl2" var="team_cyan_diamond_1">2</variable>
+    <variable id="spawner-team_cyan_diamond_1-lvl3" var="team_cyan_diamond_1">3</variable>
+    <all id="shop-team_cyan_diamond_1-lvl1">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_cyan_diamond_1-lvl2">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_cyan_diamond_1-lvl3">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_cyan_gold_1-lvl1" var="team_cyan_gold_1">1</variable>
+    <variable id="spawner-team_cyan_gold_1-lvl2" var="team_cyan_gold_1">2</variable>
+    <variable id="spawner-team_cyan_gold_1-lvl3" var="team_cyan_gold_1">3</variable>
+    <variable id="spawner-team_cyan_gold_1-lvl4" var="team_cyan_gold_1">4</variable>
+    <all id="shop-team_cyan_gold_1-lvl2">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_gold_1">1</variable>
+    </all>
+    <all id="shop-team_cyan_gold_1-lvl3">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_gold_1">2</variable>
+    </all>
+    <all id="shop-team_cyan_gold_1-lvl4">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_cyan_iron_1-lvl1" var="team_cyan_iron_1">1</variable>
+    <variable id="spawner-team_cyan_iron_1-lvl2" var="team_cyan_iron_1">2</variable>
+    <variable id="spawner-team_cyan_iron_1-lvl3" var="team_cyan_iron_1">3</variable>
+    <variable id="spawner-team_cyan_iron_1-lvl4" var="team_cyan_iron_1">4</variable>
+    <all id="shop-team_cyan_iron_1-lvl2">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_iron_1">1</variable>
+    </all>
+    <all id="shop-team_cyan_iron_1-lvl3">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_iron_1">2</variable>
+    </all>
+    <all id="shop-team_cyan_iron_1-lvl4">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_cyan_iron_2-lvl1" var="team_cyan_iron_2">1</variable>
+    <variable id="spawner-team_cyan_iron_2-lvl2" var="team_cyan_iron_2">2</variable>
+    <variable id="spawner-team_cyan_iron_2-lvl3" var="team_cyan_iron_2">3</variable>
+    <variable id="spawner-team_cyan_iron_2-lvl4" var="team_cyan_iron_2">4</variable>
+    <all id="shop-team_cyan_iron_2-lvl2">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_iron_2">1</variable>
+    </all>
+    <all id="shop-team_cyan_iron_2-lvl3">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_iron_2">2</variable>
+    </all>
+    <all id="shop-team_cyan_iron_2-lvl4">
+        <region id="team-cyan-base"/>
+        <variable var="team_cyan_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_gray_diamond_1-lvl1" var="team_gray_diamond_1">1</variable>
+    <variable id="spawner-team_gray_diamond_1-lvl2" var="team_gray_diamond_1">2</variable>
+    <variable id="spawner-team_gray_diamond_1-lvl3" var="team_gray_diamond_1">3</variable>
+    <all id="shop-team_gray_diamond_1-lvl1">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_gray_diamond_1-lvl2">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_gray_diamond_1-lvl3">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_gray_gold_1-lvl1" var="team_gray_gold_1">1</variable>
+    <variable id="spawner-team_gray_gold_1-lvl2" var="team_gray_gold_1">2</variable>
+    <variable id="spawner-team_gray_gold_1-lvl3" var="team_gray_gold_1">3</variable>
+    <variable id="spawner-team_gray_gold_1-lvl4" var="team_gray_gold_1">4</variable>
+    <all id="shop-team_gray_gold_1-lvl2">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_gold_1">1</variable>
+    </all>
+    <all id="shop-team_gray_gold_1-lvl3">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_gold_1">2</variable>
+    </all>
+    <all id="shop-team_gray_gold_1-lvl4">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_gray_iron_1-lvl1" var="team_gray_iron_1">1</variable>
+    <variable id="spawner-team_gray_iron_1-lvl2" var="team_gray_iron_1">2</variable>
+    <variable id="spawner-team_gray_iron_1-lvl3" var="team_gray_iron_1">3</variable>
+    <variable id="spawner-team_gray_iron_1-lvl4" var="team_gray_iron_1">4</variable>
+    <all id="shop-team_gray_iron_1-lvl2">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_iron_1">1</variable>
+    </all>
+    <all id="shop-team_gray_iron_1-lvl3">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_iron_1">2</variable>
+    </all>
+    <all id="shop-team_gray_iron_1-lvl4">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_gray_iron_2-lvl1" var="team_gray_iron_2">1</variable>
+    <variable id="spawner-team_gray_iron_2-lvl2" var="team_gray_iron_2">2</variable>
+    <variable id="spawner-team_gray_iron_2-lvl3" var="team_gray_iron_2">3</variable>
+    <variable id="spawner-team_gray_iron_2-lvl4" var="team_gray_iron_2">4</variable>
+    <all id="shop-team_gray_iron_2-lvl2">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_iron_2">1</variable>
+    </all>
+    <all id="shop-team_gray_iron_2-lvl3">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_iron_2">2</variable>
+    </all>
+    <all id="shop-team_gray_iron_2-lvl4">
+        <region id="team-gray-base"/>
+        <variable var="team_gray_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_green_diamond_1-lvl1" var="team_green_diamond_1">1</variable>
+    <variable id="spawner-team_green_diamond_1-lvl2" var="team_green_diamond_1">2</variable>
+    <variable id="spawner-team_green_diamond_1-lvl3" var="team_green_diamond_1">3</variable>
+    <all id="shop-team_green_diamond_1-lvl1">
+        <region id="team-green-base"/>
+        <variable var="team_green_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_green_diamond_1-lvl2">
+        <region id="team-green-base"/>
+        <variable var="team_green_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_green_diamond_1-lvl3">
+        <region id="team-green-base"/>
+        <variable var="team_green_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_green_gold_1-lvl1" var="team_green_gold_1">1</variable>
+    <variable id="spawner-team_green_gold_1-lvl2" var="team_green_gold_1">2</variable>
+    <variable id="spawner-team_green_gold_1-lvl3" var="team_green_gold_1">3</variable>
+    <variable id="spawner-team_green_gold_1-lvl4" var="team_green_gold_1">4</variable>
+    <all id="shop-team_green_gold_1-lvl2">
+        <region id="team-green-base"/>
+        <variable var="team_green_gold_1">1</variable>
+    </all>
+    <all id="shop-team_green_gold_1-lvl3">
+        <region id="team-green-base"/>
+        <variable var="team_green_gold_1">2</variable>
+    </all>
+    <all id="shop-team_green_gold_1-lvl4">
+        <region id="team-green-base"/>
+        <variable var="team_green_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_green_iron_1-lvl1" var="team_green_iron_1">1</variable>
+    <variable id="spawner-team_green_iron_1-lvl2" var="team_green_iron_1">2</variable>
+    <variable id="spawner-team_green_iron_1-lvl3" var="team_green_iron_1">3</variable>
+    <variable id="spawner-team_green_iron_1-lvl4" var="team_green_iron_1">4</variable>
+    <all id="shop-team_green_iron_1-lvl2">
+        <region id="team-green-base"/>
+        <variable var="team_green_iron_1">1</variable>
+    </all>
+    <all id="shop-team_green_iron_1-lvl3">
+        <region id="team-green-base"/>
+        <variable var="team_green_iron_1">2</variable>
+    </all>
+    <all id="shop-team_green_iron_1-lvl4">
+        <region id="team-green-base"/>
+        <variable var="team_green_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_green_iron_2-lvl1" var="team_green_iron_2">1</variable>
+    <variable id="spawner-team_green_iron_2-lvl2" var="team_green_iron_2">2</variable>
+    <variable id="spawner-team_green_iron_2-lvl3" var="team_green_iron_2">3</variable>
+    <variable id="spawner-team_green_iron_2-lvl4" var="team_green_iron_2">4</variable>
+    <all id="shop-team_green_iron_2-lvl2">
+        <region id="team-green-base"/>
+        <variable var="team_green_iron_2">1</variable>
+    </all>
+    <all id="shop-team_green_iron_2-lvl3">
+        <region id="team-green-base"/>
+        <variable var="team_green_iron_2">2</variable>
+    </all>
+    <all id="shop-team_green_iron_2-lvl4">
+        <region id="team-green-base"/>
+        <variable var="team_green_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_lime_diamond_1-lvl1" var="team_lime_diamond_1">1</variable>
+    <variable id="spawner-team_lime_diamond_1-lvl2" var="team_lime_diamond_1">2</variable>
+    <variable id="spawner-team_lime_diamond_1-lvl3" var="team_lime_diamond_1">3</variable>
+    <all id="shop-team_lime_diamond_1-lvl1">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_lime_diamond_1-lvl2">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_lime_diamond_1-lvl3">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_lime_gold_1-lvl1" var="team_lime_gold_1">1</variable>
+    <variable id="spawner-team_lime_gold_1-lvl2" var="team_lime_gold_1">2</variable>
+    <variable id="spawner-team_lime_gold_1-lvl3" var="team_lime_gold_1">3</variable>
+    <variable id="spawner-team_lime_gold_1-lvl4" var="team_lime_gold_1">4</variable>
+    <all id="shop-team_lime_gold_1-lvl2">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_gold_1">1</variable>
+    </all>
+    <all id="shop-team_lime_gold_1-lvl3">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_gold_1">2</variable>
+    </all>
+    <all id="shop-team_lime_gold_1-lvl4">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_lime_iron_1-lvl1" var="team_lime_iron_1">1</variable>
+    <variable id="spawner-team_lime_iron_1-lvl2" var="team_lime_iron_1">2</variable>
+    <variable id="spawner-team_lime_iron_1-lvl3" var="team_lime_iron_1">3</variable>
+    <variable id="spawner-team_lime_iron_1-lvl4" var="team_lime_iron_1">4</variable>
+    <all id="shop-team_lime_iron_1-lvl2">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_iron_1">1</variable>
+    </all>
+    <all id="shop-team_lime_iron_1-lvl3">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_iron_1">2</variable>
+    </all>
+    <all id="shop-team_lime_iron_1-lvl4">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_lime_iron_2-lvl1" var="team_lime_iron_2">1</variable>
+    <variable id="spawner-team_lime_iron_2-lvl2" var="team_lime_iron_2">2</variable>
+    <variable id="spawner-team_lime_iron_2-lvl3" var="team_lime_iron_2">3</variable>
+    <variable id="spawner-team_lime_iron_2-lvl4" var="team_lime_iron_2">4</variable>
+    <all id="shop-team_lime_iron_2-lvl2">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_iron_2">1</variable>
+    </all>
+    <all id="shop-team_lime_iron_2-lvl3">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_iron_2">2</variable>
+    </all>
+    <all id="shop-team_lime_iron_2-lvl4">
+        <region id="team-lime-base"/>
+        <variable var="team_lime_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_orange_diamond_1-lvl1" var="team_orange_diamond_1">1</variable>
+    <variable id="spawner-team_orange_diamond_1-lvl2" var="team_orange_diamond_1">2</variable>
+    <variable id="spawner-team_orange_diamond_1-lvl3" var="team_orange_diamond_1">3</variable>
+    <all id="shop-team_orange_diamond_1-lvl1">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_orange_diamond_1-lvl2">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_orange_diamond_1-lvl3">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_orange_gold_1-lvl1" var="team_orange_gold_1">1</variable>
+    <variable id="spawner-team_orange_gold_1-lvl2" var="team_orange_gold_1">2</variable>
+    <variable id="spawner-team_orange_gold_1-lvl3" var="team_orange_gold_1">3</variable>
+    <variable id="spawner-team_orange_gold_1-lvl4" var="team_orange_gold_1">4</variable>
+    <all id="shop-team_orange_gold_1-lvl2">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_gold_1">1</variable>
+    </all>
+    <all id="shop-team_orange_gold_1-lvl3">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_gold_1">2</variable>
+    </all>
+    <all id="shop-team_orange_gold_1-lvl4">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_orange_iron_1-lvl1" var="team_orange_iron_1">1</variable>
+    <variable id="spawner-team_orange_iron_1-lvl2" var="team_orange_iron_1">2</variable>
+    <variable id="spawner-team_orange_iron_1-lvl3" var="team_orange_iron_1">3</variable>
+    <variable id="spawner-team_orange_iron_1-lvl4" var="team_orange_iron_1">4</variable>
+    <all id="shop-team_orange_iron_1-lvl2">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_iron_1">1</variable>
+    </all>
+    <all id="shop-team_orange_iron_1-lvl3">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_iron_1">2</variable>
+    </all>
+    <all id="shop-team_orange_iron_1-lvl4">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_orange_iron_2-lvl1" var="team_orange_iron_2">1</variable>
+    <variable id="spawner-team_orange_iron_2-lvl2" var="team_orange_iron_2">2</variable>
+    <variable id="spawner-team_orange_iron_2-lvl3" var="team_orange_iron_2">3</variable>
+    <variable id="spawner-team_orange_iron_2-lvl4" var="team_orange_iron_2">4</variable>
+    <all id="shop-team_orange_iron_2-lvl2">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_iron_2">1</variable>
+    </all>
+    <all id="shop-team_orange_iron_2-lvl3">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_iron_2">2</variable>
+    </all>
+    <all id="shop-team_orange_iron_2-lvl4">
+        <region id="team-orange-base"/>
+        <variable var="team_orange_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_pink_diamond_1-lvl1" var="team_pink_diamond_1">1</variable>
+    <variable id="spawner-team_pink_diamond_1-lvl2" var="team_pink_diamond_1">2</variable>
+    <variable id="spawner-team_pink_diamond_1-lvl3" var="team_pink_diamond_1">3</variable>
+    <all id="shop-team_pink_diamond_1-lvl1">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_pink_diamond_1-lvl2">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_pink_diamond_1-lvl3">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_pink_gold_1-lvl1" var="team_pink_gold_1">1</variable>
+    <variable id="spawner-team_pink_gold_1-lvl2" var="team_pink_gold_1">2</variable>
+    <variable id="spawner-team_pink_gold_1-lvl3" var="team_pink_gold_1">3</variable>
+    <variable id="spawner-team_pink_gold_1-lvl4" var="team_pink_gold_1">4</variable>
+    <all id="shop-team_pink_gold_1-lvl2">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_gold_1">1</variable>
+    </all>
+    <all id="shop-team_pink_gold_1-lvl3">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_gold_1">2</variable>
+    </all>
+    <all id="shop-team_pink_gold_1-lvl4">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_pink_iron_1-lvl1" var="team_pink_iron_1">1</variable>
+    <variable id="spawner-team_pink_iron_1-lvl2" var="team_pink_iron_1">2</variable>
+    <variable id="spawner-team_pink_iron_1-lvl3" var="team_pink_iron_1">3</variable>
+    <variable id="spawner-team_pink_iron_1-lvl4" var="team_pink_iron_1">4</variable>
+    <all id="shop-team_pink_iron_1-lvl2">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_iron_1">1</variable>
+    </all>
+    <all id="shop-team_pink_iron_1-lvl3">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_iron_1">2</variable>
+    </all>
+    <all id="shop-team_pink_iron_1-lvl4">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_pink_iron_2-lvl1" var="team_pink_iron_2">1</variable>
+    <variable id="spawner-team_pink_iron_2-lvl2" var="team_pink_iron_2">2</variable>
+    <variable id="spawner-team_pink_iron_2-lvl3" var="team_pink_iron_2">3</variable>
+    <variable id="spawner-team_pink_iron_2-lvl4" var="team_pink_iron_2">4</variable>
+    <all id="shop-team_pink_iron_2-lvl2">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_iron_2">1</variable>
+    </all>
+    <all id="shop-team_pink_iron_2-lvl3">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_iron_2">2</variable>
+    </all>
+    <all id="shop-team_pink_iron_2-lvl4">
+        <region id="team-pink-base"/>
+        <variable var="team_pink_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_purple_diamond_1-lvl1" var="team_purple_diamond_1">1</variable>
+    <variable id="spawner-team_purple_diamond_1-lvl2" var="team_purple_diamond_1">2</variable>
+    <variable id="spawner-team_purple_diamond_1-lvl3" var="team_purple_diamond_1">3</variable>
+    <all id="shop-team_purple_diamond_1-lvl1">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_purple_diamond_1-lvl2">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_purple_diamond_1-lvl3">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_purple_gold_1-lvl1" var="team_purple_gold_1">1</variable>
+    <variable id="spawner-team_purple_gold_1-lvl2" var="team_purple_gold_1">2</variable>
+    <variable id="spawner-team_purple_gold_1-lvl3" var="team_purple_gold_1">3</variable>
+    <variable id="spawner-team_purple_gold_1-lvl4" var="team_purple_gold_1">4</variable>
+    <all id="shop-team_purple_gold_1-lvl2">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_gold_1">1</variable>
+    </all>
+    <all id="shop-team_purple_gold_1-lvl3">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_gold_1">2</variable>
+    </all>
+    <all id="shop-team_purple_gold_1-lvl4">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_purple_iron_1-lvl1" var="team_purple_iron_1">1</variable>
+    <variable id="spawner-team_purple_iron_1-lvl2" var="team_purple_iron_1">2</variable>
+    <variable id="spawner-team_purple_iron_1-lvl3" var="team_purple_iron_1">3</variable>
+    <variable id="spawner-team_purple_iron_1-lvl4" var="team_purple_iron_1">4</variable>
+    <all id="shop-team_purple_iron_1-lvl2">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_iron_1">1</variable>
+    </all>
+    <all id="shop-team_purple_iron_1-lvl3">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_iron_1">2</variable>
+    </all>
+    <all id="shop-team_purple_iron_1-lvl4">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_purple_iron_2-lvl1" var="team_purple_iron_2">1</variable>
+    <variable id="spawner-team_purple_iron_2-lvl2" var="team_purple_iron_2">2</variable>
+    <variable id="spawner-team_purple_iron_2-lvl3" var="team_purple_iron_2">3</variable>
+    <variable id="spawner-team_purple_iron_2-lvl4" var="team_purple_iron_2">4</variable>
+    <all id="shop-team_purple_iron_2-lvl2">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_iron_2">1</variable>
+    </all>
+    <all id="shop-team_purple_iron_2-lvl3">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_iron_2">2</variable>
+    </all>
+    <all id="shop-team_purple_iron_2-lvl4">
+        <region id="team-purple-base"/>
+        <variable var="team_purple_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_red_diamond_1-lvl1" var="team_red_diamond_1">1</variable>
+    <variable id="spawner-team_red_diamond_1-lvl2" var="team_red_diamond_1">2</variable>
+    <variable id="spawner-team_red_diamond_1-lvl3" var="team_red_diamond_1">3</variable>
+    <all id="shop-team_red_diamond_1-lvl1">
+        <region id="team-red-base"/>
+        <variable var="team_red_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_red_diamond_1-lvl2">
+        <region id="team-red-base"/>
+        <variable var="team_red_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_red_diamond_1-lvl3">
+        <region id="team-red-base"/>
+        <variable var="team_red_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_red_gold_1-lvl1" var="team_red_gold_1">1</variable>
+    <variable id="spawner-team_red_gold_1-lvl2" var="team_red_gold_1">2</variable>
+    <variable id="spawner-team_red_gold_1-lvl3" var="team_red_gold_1">3</variable>
+    <variable id="spawner-team_red_gold_1-lvl4" var="team_red_gold_1">4</variable>
+    <all id="shop-team_red_gold_1-lvl2">
+        <region id="team-red-base"/>
+        <variable var="team_red_gold_1">1</variable>
+    </all>
+    <all id="shop-team_red_gold_1-lvl3">
+        <region id="team-red-base"/>
+        <variable var="team_red_gold_1">2</variable>
+    </all>
+    <all id="shop-team_red_gold_1-lvl4">
+        <region id="team-red-base"/>
+        <variable var="team_red_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_red_iron_1-lvl1" var="team_red_iron_1">1</variable>
+    <variable id="spawner-team_red_iron_1-lvl2" var="team_red_iron_1">2</variable>
+    <variable id="spawner-team_red_iron_1-lvl3" var="team_red_iron_1">3</variable>
+    <variable id="spawner-team_red_iron_1-lvl4" var="team_red_iron_1">4</variable>
+    <all id="shop-team_red_iron_1-lvl2">
+        <region id="team-red-base"/>
+        <variable var="team_red_iron_1">1</variable>
+    </all>
+    <all id="shop-team_red_iron_1-lvl3">
+        <region id="team-red-base"/>
+        <variable var="team_red_iron_1">2</variable>
+    </all>
+    <all id="shop-team_red_iron_1-lvl4">
+        <region id="team-red-base"/>
+        <variable var="team_red_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_red_iron_2-lvl1" var="team_red_iron_2">1</variable>
+    <variable id="spawner-team_red_iron_2-lvl2" var="team_red_iron_2">2</variable>
+    <variable id="spawner-team_red_iron_2-lvl3" var="team_red_iron_2">3</variable>
+    <variable id="spawner-team_red_iron_2-lvl4" var="team_red_iron_2">4</variable>
+    <all id="shop-team_red_iron_2-lvl2">
+        <region id="team-red-base"/>
+        <variable var="team_red_iron_2">1</variable>
+    </all>
+    <all id="shop-team_red_iron_2-lvl3">
+        <region id="team-red-base"/>
+        <variable var="team_red_iron_2">2</variable>
+    </all>
+    <all id="shop-team_red_iron_2-lvl4">
+        <region id="team-red-base"/>
+        <variable var="team_red_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_silver_diamond_1-lvl1" var="team_silver_diamond_1">1</variable>
+    <variable id="spawner-team_silver_diamond_1-lvl2" var="team_silver_diamond_1">2</variable>
+    <variable id="spawner-team_silver_diamond_1-lvl3" var="team_silver_diamond_1">3</variable>
+    <all id="shop-team_silver_diamond_1-lvl1">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_silver_diamond_1-lvl2">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_silver_diamond_1-lvl3">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_silver_gold_1-lvl1" var="team_silver_gold_1">1</variable>
+    <variable id="spawner-team_silver_gold_1-lvl2" var="team_silver_gold_1">2</variable>
+    <variable id="spawner-team_silver_gold_1-lvl3" var="team_silver_gold_1">3</variable>
+    <variable id="spawner-team_silver_gold_1-lvl4" var="team_silver_gold_1">4</variable>
+    <all id="shop-team_silver_gold_1-lvl2">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_gold_1">1</variable>
+    </all>
+    <all id="shop-team_silver_gold_1-lvl3">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_gold_1">2</variable>
+    </all>
+    <all id="shop-team_silver_gold_1-lvl4">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_silver_iron_1-lvl1" var="team_silver_iron_1">1</variable>
+    <variable id="spawner-team_silver_iron_1-lvl2" var="team_silver_iron_1">2</variable>
+    <variable id="spawner-team_silver_iron_1-lvl3" var="team_silver_iron_1">3</variable>
+    <variable id="spawner-team_silver_iron_1-lvl4" var="team_silver_iron_1">4</variable>
+    <all id="shop-team_silver_iron_1-lvl2">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_iron_1">1</variable>
+    </all>
+    <all id="shop-team_silver_iron_1-lvl3">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_iron_1">2</variable>
+    </all>
+    <all id="shop-team_silver_iron_1-lvl4">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_silver_iron_2-lvl1" var="team_silver_iron_2">1</variable>
+    <variable id="spawner-team_silver_iron_2-lvl2" var="team_silver_iron_2">2</variable>
+    <variable id="spawner-team_silver_iron_2-lvl3" var="team_silver_iron_2">3</variable>
+    <variable id="spawner-team_silver_iron_2-lvl4" var="team_silver_iron_2">4</variable>
+    <all id="shop-team_silver_iron_2-lvl2">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_iron_2">1</variable>
+    </all>
+    <all id="shop-team_silver_iron_2-lvl3">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_iron_2">2</variable>
+    </all>
+    <all id="shop-team_silver_iron_2-lvl4">
+        <region id="team-silver-base"/>
+        <variable var="team_silver_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_white_diamond_1-lvl1" var="team_white_diamond_1">1</variable>
+    <variable id="spawner-team_white_diamond_1-lvl2" var="team_white_diamond_1">2</variable>
+    <variable id="spawner-team_white_diamond_1-lvl3" var="team_white_diamond_1">3</variable>
+    <all id="shop-team_white_diamond_1-lvl1">
+        <region id="team-white-base"/>
+        <variable var="team_white_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_white_diamond_1-lvl2">
+        <region id="team-white-base"/>
+        <variable var="team_white_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_white_diamond_1-lvl3">
+        <region id="team-white-base"/>
+        <variable var="team_white_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_white_gold_1-lvl1" var="team_white_gold_1">1</variable>
+    <variable id="spawner-team_white_gold_1-lvl2" var="team_white_gold_1">2</variable>
+    <variable id="spawner-team_white_gold_1-lvl3" var="team_white_gold_1">3</variable>
+    <variable id="spawner-team_white_gold_1-lvl4" var="team_white_gold_1">4</variable>
+    <all id="shop-team_white_gold_1-lvl2">
+        <region id="team-white-base"/>
+        <variable var="team_white_gold_1">1</variable>
+    </all>
+    <all id="shop-team_white_gold_1-lvl3">
+        <region id="team-white-base"/>
+        <variable var="team_white_gold_1">2</variable>
+    </all>
+    <all id="shop-team_white_gold_1-lvl4">
+        <region id="team-white-base"/>
+        <variable var="team_white_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_white_iron_1-lvl1" var="team_white_iron_1">1</variable>
+    <variable id="spawner-team_white_iron_1-lvl2" var="team_white_iron_1">2</variable>
+    <variable id="spawner-team_white_iron_1-lvl3" var="team_white_iron_1">3</variable>
+    <variable id="spawner-team_white_iron_1-lvl4" var="team_white_iron_1">4</variable>
+    <all id="shop-team_white_iron_1-lvl2">
+        <region id="team-white-base"/>
+        <variable var="team_white_iron_1">1</variable>
+    </all>
+    <all id="shop-team_white_iron_1-lvl3">
+        <region id="team-white-base"/>
+        <variable var="team_white_iron_1">2</variable>
+    </all>
+    <all id="shop-team_white_iron_1-lvl4">
+        <region id="team-white-base"/>
+        <variable var="team_white_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_white_iron_2-lvl1" var="team_white_iron_2">1</variable>
+    <variable id="spawner-team_white_iron_2-lvl2" var="team_white_iron_2">2</variable>
+    <variable id="spawner-team_white_iron_2-lvl3" var="team_white_iron_2">3</variable>
+    <variable id="spawner-team_white_iron_2-lvl4" var="team_white_iron_2">4</variable>
+    <all id="shop-team_white_iron_2-lvl2">
+        <region id="team-white-base"/>
+        <variable var="team_white_iron_2">1</variable>
+    </all>
+    <all id="shop-team_white_iron_2-lvl3">
+        <region id="team-white-base"/>
+        <variable var="team_white_iron_2">2</variable>
+    </all>
+    <all id="shop-team_white_iron_2-lvl4">
+        <region id="team-white-base"/>
+        <variable var="team_white_iron_2">3</variable>
+    </all>
+    <variable id="spawner-team_yellow_diamond_1-lvl1" var="team_yellow_diamond_1">1</variable>
+    <variable id="spawner-team_yellow_diamond_1-lvl2" var="team_yellow_diamond_1">2</variable>
+    <variable id="spawner-team_yellow_diamond_1-lvl3" var="team_yellow_diamond_1">3</variable>
+    <all id="shop-team_yellow_diamond_1-lvl1">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_diamond_1">0</variable>
+    </all>
+    <all id="shop-team_yellow_diamond_1-lvl2">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_diamond_1">1</variable>
+    </all>
+    <all id="shop-team_yellow_diamond_1-lvl3">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_diamond_1">2</variable>
+    </all>
+    <variable id="spawner-team_yellow_gold_1-lvl1" var="team_yellow_gold_1">1</variable>
+    <variable id="spawner-team_yellow_gold_1-lvl2" var="team_yellow_gold_1">2</variable>
+    <variable id="spawner-team_yellow_gold_1-lvl3" var="team_yellow_gold_1">3</variable>
+    <variable id="spawner-team_yellow_gold_1-lvl4" var="team_yellow_gold_1">4</variable>
+    <all id="shop-team_yellow_gold_1-lvl2">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_gold_1">1</variable>
+    </all>
+    <all id="shop-team_yellow_gold_1-lvl3">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_gold_1">2</variable>
+    </all>
+    <all id="shop-team_yellow_gold_1-lvl4">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_gold_1">3</variable>
+    </all>
+    <variable id="spawner-team_yellow_iron_1-lvl1" var="team_yellow_iron_1">1</variable>
+    <variable id="spawner-team_yellow_iron_1-lvl2" var="team_yellow_iron_1">2</variable>
+    <variable id="spawner-team_yellow_iron_1-lvl3" var="team_yellow_iron_1">3</variable>
+    <variable id="spawner-team_yellow_iron_1-lvl4" var="team_yellow_iron_1">4</variable>
+    <all id="shop-team_yellow_iron_1-lvl2">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_iron_1">1</variable>
+    </all>
+    <all id="shop-team_yellow_iron_1-lvl3">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_iron_1">2</variable>
+    </all>
+    <all id="shop-team_yellow_iron_1-lvl4">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_iron_1">3</variable>
+    </all>
+    <variable id="spawner-team_yellow_iron_2-lvl1" var="team_yellow_iron_2">1</variable>
+    <variable id="spawner-team_yellow_iron_2-lvl2" var="team_yellow_iron_2">2</variable>
+    <variable id="spawner-team_yellow_iron_2-lvl3" var="team_yellow_iron_2">3</variable>
+    <variable id="spawner-team_yellow_iron_2-lvl4" var="team_yellow_iron_2">4</variable>
+    <all id="shop-team_yellow_iron_2-lvl2">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_iron_2">1</variable>
+    </all>
+    <all id="shop-team_yellow_iron_2-lvl3">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_iron_2">2</variable>
+    </all>
+    <all id="shop-team_yellow_iron_2-lvl4">
+        <region id="team-yellow-base"/>
+        <variable var="team_yellow_iron_2">3</variable>
+    </all>
+	
+    <all id="egg-destroy-message">
+        <filter id="egg-destruction"/>
+        <not>
+            <filter id="sudden-death-enabled"/>
+        </not>
+    </all>
+	<variable id="sudden-death-unstarted" var="sudden_death_variable">0</variable>
+    <variable id="sudden-death-counting" var="sudden_death_variable">1</variable>
+    <variable id="sudden-death-enabled" var="sudden_death_variable">2</variable>
+	<!-- Sudden Death/Monuments Filters -->
+    <any id="blitz-conditions">
+        <!-- Triggers blitz for a team if their egg monument is destroyed in under 30 minutes -->
+        <any id="egg-destruction">
+            <all>
+                <team>team-blue</team>
+                <completed>team-blue-egg-broken</completed>
+            </all>
+            <all>
+                <team>team-purple</team>
+                <completed>team-purple-egg-broken</completed>
+            </all>
+            <all>
+                <team>team-silver</team>
+                <completed>team-silver-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-orange</team>
+                <completed>team-orange-egg-broken</completed>
+            </all>
+            <all>
+                <team>team-cyan</team>
+                <completed>team-cyan-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-lime</team>
+                <completed>team-lime-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-red</team>
+                <completed>team-red-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-white</team>
+                <completed>team-white-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-gray</team>
+                <completed>team-gray-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-pink</team>
+                <completed>team-pink-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-yellow</team>
+                <completed>team-yellow-egg-broken</completed>
+            </all>
+			<all>
+                <team>team-green</team>
+                <completed>team-green-egg-broken</completed>
+            </all>
+        </any>
+        <!-- Failsafe to guarantee blitz after 30m sudden death happens -->
+        <time>30m</time>
+    </any>
+	<not id="joining-filter">
+        <any>
+            <completed>team-blue-egg-broken</completed>
+            <completed>team-purple-egg-broken</completed>
+            <completed>team-silver-egg-broken</completed>
+			<completed>team-orange-egg-broken</completed>
+            <completed>team-cyan-egg-broken</completed>
+            <completed>team-lime-egg-broken</completed>
+            <completed>team-red-egg-broken</completed>
+            <completed>team-white-egg-broken</completed>
+            <completed>team-gray-egg-broken</completed>
+			<completed>team-pink-egg-broken</completed>
+			<completed>team-yellow-egg-broken</completed>
+			<completed>team-green-egg-broken</completed>
+        </any>
+    </not>
+	<not id="team-blue-scoreboard-filter">
+        <completed>team-blue-egg-broken</completed>
+    </not>
+    <not id="team-purple-scoreboard-filter">
+        <completed>team-purple-egg-broken</completed>
+    </not>
+    <not id="team-silver-scoreboard-filter">
+        <completed>team-silver-egg-broken</completed>
+    </not>
+	<not id="team-orange-scoreboard-filter">
+        <completed>team-orange-egg-broken</completed>
+    </not>
+    <not id="team-cyan-scoreboard-filter">
+        <completed>team-cyan-egg-broken</completed>
+    </not>
+	<not id="team-lime-scoreboard-filter">
+        <completed>team-lime-egg-broken</completed>
+    </not>
+	<not id="team-red-scoreboard-filter">
+        <completed>team-red-egg-broken</completed>
+    </not>
+	<not id="team-white-scoreboard-filter">
+        <completed>team-white-egg-broken</completed>
+    </not>
+	<not id="team-gray-scoreboard-filter">
+        <completed>team-gray-egg-broken</completed>
+    </not>
+	<not id="team-pink-scoreboard-filter">
+        <completed>team-pink-egg-broken</completed>
+    </not>
+	<not id="team-yellow-scoreboard-filter">
+        <completed>team-yellow-egg-broken</completed>
+    </not>
+	<not id="team-green-scoreboard-filter">
+        <completed>team-green-egg-broken</completed>
+    </not>
+</filters>
+<shops>
+    <shop id="item-shop" name="Items">
+		<!-- Bloques -->
+        <category id="blocks" name="`aBlocks" material="brick"> 
+            <item material="sandstone" amount="2" price="1" currency="iron ingot" color="white"/> <!-- team-color="true" -->
+            <item material="stained glass" team-color="true" amount="1" price="1" currency="iron ingot" color="white"/>
+            <item material="glowstone" amount="1" price="2" currency="iron ingot" color="white"/>
+            <item material="obsidian" amount="1" price="10" currency="gold ingot" color="gold"/>
+        </category>
+		<!-- Armas -->
+        <category id="melee" name="`aMelee" material="gold sword">
+			<item material="wood sword" unbreakable="false" amount="1" price="5" currency="iron ingot" color="white"/>
+			<item material="stone sword" unbreakable="false" amount="1" price="32" currency="iron ingot" color="white"/>
+			<item material="iron sword" unbreakable="false" amount="1" price="16" currency="gold ingot" color="gold"/>
+			<item material="diamond sword" unbreakable="false" amount="1" price="12" currency="diamond" color="aqua"/>
+            <item material="stick" name="`r`bKnockback Stick" enchantment="knockback:1" amount="1" price="10" currency="gold ingot" color="gold"/>
+        </category>
+		<category id="armor" name="`aArmor" material="iron chestplate">
+			<item material="leather helmet" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot" />
+			<item material="leather chestplate" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot" />
+			<item material="leather leggings" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot" />
+			<item material="leather boots" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot" />
+			<item material="chainmail helmet" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot" />
+			<item material="chainmail chestplate" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot" />
+			<item material="chainmail leggings" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot" />
+			<item material="chainmail boots" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot" />
+			<item material="iron helmet" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+			<item material="iron chestplate" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+			<item material="iron leggings" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+			<item material="iron boots" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+        </category>
+		<category id="food" name="`aFood" material="rabbit stew">
+			<item material="carrot item" amount="1" price="1" currency="iron ingot" color="white"/>
+			<item material="cooked beef" amount="1" price="5" currency="iron ingot" color="white"/>
+			<item material="cake" amount="1" price="12" currency="iron ingot" color="white"/>
+			<item material="golden apple" amount="1" price="2" currency="gold ingot" color="gold"/>
+			<item material="golden apple" amount="1" price="32" currency="diamond" color="aqua"/>
+        </category>
+        <category id="tools" name="`aTools" material="gold pickaxe">
+            <!-- <item material="shears" name="`r`fPermanent Shears" lore="`7Great for getting rid of wool." unbreakable="true" price="20" currency="iron ingot" filter="not-shears" color="white"/> -->
+            <item material="stone pickaxe" enchantment="efficiency:1" amount="1" price="10" currency="iron ingot" color="white"/>
+			<item material="iron pickaxe" enchantment="efficiency:1" amount="1" price="3" currency="gold ingot" color="gold"/>
+			<item material="diamond pickaxe" enchantment="efficiency:1" amount="1" price="10" currency="gold ingot" color="gold"/>
+			<item material="diamond pickaxe" enchantment="efficiency:3" amount="1" price="10" currency="diamond" color="aqua"/>
+        </category>
+        <category id="ranged" name="`aRanged" material="bow">
+            <item material="arrow" amount="5" price="2" currency="gold ingot" color="gold"/>
+			<item material="bow" amount="1" price="8" currency="diamond" color="aqua"/>
+			<item material="bow" amount="1" enchantment="punch:1" price="12" currency="diamond" color="aqua"/>
+			<item material="bow" amount="1" enchantment="power:1" price="15" currency="diamond" color="aqua"/>
+        </category>
+        <category id="potions" name="`aPotions" material="brewing stand item">
+			<!-- TODO me dio pereza -->
+            <item material="potion" name="`r`fSpeed II (0:45)" damage="2" amount="1" price="1" currency="emerald" color="dark green">
+                <effect duration="45s" amplifier="2">speed</effect>
+            </item>
+            <item material="potion" name="`r`fJump Boost V (0:45)" damage="11" amount="1" price="1" currency="emerald" color="dark green">
+                <effect duration="45s" amplifier="5">jump_boost</effect>
+            </item>
+            <item material="potion" name="`r`fInvisibility (0:30)" damage="14" amount="1" price="2" currency="emerald" color="dark green">
+                <effect duration="30s">invisibility</effect>
+            </item>
+        </category>
+        <category id="utilities" name="`aUtilities" material="tnt">
+			<item material="chest" amount="1" price="1" currency="gold ingot" color="gold"/>
+			<!-- Impossible to sell enderchest according to docs (https://pgm.dev/docs/modules/blocks/enderchests) as players cannot place ender chest under any circumstances. -->
+			<item material="fireball" name="`r`fFireball" lore="`7Right-click to launch! Great for|`7knocking off enemies walking on|`7thin bridges." price="40" currency="iron ingot" kit="fireball" color="white"/>
+            <item material="tnt" lore="`7Instantly ignites once placed." amount="1" price="5" currency="gold ingot" color="gold"/>
+            <item material="ender pearl" lore="`7The quickest way to invade enemy bases." amount="1" price="10" currency="diamond" color="aqua"/>
+            <!-- <item material="water bucket" lore="`7Great for slowing down approaching|`7enemies. Can also protect|`7against TNT." amount="1" price="6" currency="gold ingot"/> -->
+            <!-- <item material="sponge" amount="4" price="6" currency="gold ingot"/> -->
+        </category>
+		<category id="upgrades" name="`aUpgrades" material="exp bottle">
+		    <item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_blue_diamond_1-lvl1" filter="shop-team_blue_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_blue_diamond_1-lvl2" filter="shop-team_blue_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_blue_diamond_1-lvl3" filter="shop-team_blue_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_blue_gold_1-lvl2" filter="shop-team_blue_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_blue_gold_1-lvl3" filter="shop-team_blue_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_blue_gold_1-lvl4" filter="shop-team_blue_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_blue_iron_1-lvl2" filter="shop-team_blue_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_blue_iron_1-lvl3" filter="shop-team_blue_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_blue_iron_1-lvl4" filter="shop-team_blue_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_blue_iron_2-lvl2" filter="shop-team_blue_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_blue_iron_2-lvl3" filter="shop-team_blue_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_blue_iron_2-lvl4" filter="shop-team_blue_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_cyan_diamond_1-lvl1" filter="shop-team_cyan_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_cyan_diamond_1-lvl2" filter="shop-team_cyan_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_cyan_diamond_1-lvl3" filter="shop-team_cyan_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_cyan_gold_1-lvl2" filter="shop-team_cyan_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_cyan_gold_1-lvl3" filter="shop-team_cyan_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_cyan_gold_1-lvl4" filter="shop-team_cyan_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_cyan_iron_1-lvl2" filter="shop-team_cyan_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_cyan_iron_1-lvl3" filter="shop-team_cyan_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_cyan_iron_1-lvl4" filter="shop-team_cyan_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_cyan_iron_2-lvl2" filter="shop-team_cyan_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_cyan_iron_2-lvl3" filter="shop-team_cyan_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_cyan_iron_2-lvl4" filter="shop-team_cyan_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_gray_diamond_1-lvl1" filter="shop-team_gray_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_gray_diamond_1-lvl2" filter="shop-team_gray_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_gray_diamond_1-lvl3" filter="shop-team_gray_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_gray_gold_1-lvl2" filter="shop-team_gray_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_gray_gold_1-lvl3" filter="shop-team_gray_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_gray_gold_1-lvl4" filter="shop-team_gray_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_gray_iron_1-lvl2" filter="shop-team_gray_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_gray_iron_1-lvl3" filter="shop-team_gray_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_gray_iron_1-lvl4" filter="shop-team_gray_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_gray_iron_2-lvl2" filter="shop-team_gray_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_gray_iron_2-lvl3" filter="shop-team_gray_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_gray_iron_2-lvl4" filter="shop-team_gray_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_green_diamond_1-lvl1" filter="shop-team_green_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_green_diamond_1-lvl2" filter="shop-team_green_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_green_diamond_1-lvl3" filter="shop-team_green_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_green_gold_1-lvl2" filter="shop-team_green_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_green_gold_1-lvl3" filter="shop-team_green_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_green_gold_1-lvl4" filter="shop-team_green_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_green_iron_1-lvl2" filter="shop-team_green_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_green_iron_1-lvl3" filter="shop-team_green_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_green_iron_1-lvl4" filter="shop-team_green_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_green_iron_2-lvl2" filter="shop-team_green_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_green_iron_2-lvl3" filter="shop-team_green_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_green_iron_2-lvl4" filter="shop-team_green_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_lime_diamond_1-lvl1" filter="shop-team_lime_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_lime_diamond_1-lvl2" filter="shop-team_lime_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_lime_diamond_1-lvl3" filter="shop-team_lime_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_lime_gold_1-lvl2" filter="shop-team_lime_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_lime_gold_1-lvl3" filter="shop-team_lime_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_lime_gold_1-lvl4" filter="shop-team_lime_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_lime_iron_1-lvl2" filter="shop-team_lime_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_lime_iron_1-lvl3" filter="shop-team_lime_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_lime_iron_1-lvl4" filter="shop-team_lime_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_lime_iron_2-lvl2" filter="shop-team_lime_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_lime_iron_2-lvl3" filter="shop-team_lime_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_lime_iron_2-lvl4" filter="shop-team_lime_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_orange_diamond_1-lvl1" filter="shop-team_orange_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_orange_diamond_1-lvl2" filter="shop-team_orange_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_orange_diamond_1-lvl3" filter="shop-team_orange_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_orange_gold_1-lvl2" filter="shop-team_orange_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_orange_gold_1-lvl3" filter="shop-team_orange_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_orange_gold_1-lvl4" filter="shop-team_orange_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_orange_iron_1-lvl2" filter="shop-team_orange_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_orange_iron_1-lvl3" filter="shop-team_orange_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_orange_iron_1-lvl4" filter="shop-team_orange_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_orange_iron_2-lvl2" filter="shop-team_orange_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_orange_iron_2-lvl3" filter="shop-team_orange_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_orange_iron_2-lvl4" filter="shop-team_orange_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_pink_diamond_1-lvl1" filter="shop-team_pink_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_pink_diamond_1-lvl2" filter="shop-team_pink_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_pink_diamond_1-lvl3" filter="shop-team_pink_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_pink_gold_1-lvl2" filter="shop-team_pink_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_pink_gold_1-lvl3" filter="shop-team_pink_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_pink_gold_1-lvl4" filter="shop-team_pink_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_pink_iron_1-lvl2" filter="shop-team_pink_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_pink_iron_1-lvl3" filter="shop-team_pink_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_pink_iron_1-lvl4" filter="shop-team_pink_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_pink_iron_2-lvl2" filter="shop-team_pink_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_pink_iron_2-lvl3" filter="shop-team_pink_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_pink_iron_2-lvl4" filter="shop-team_pink_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_purple_diamond_1-lvl1" filter="shop-team_purple_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_purple_diamond_1-lvl2" filter="shop-team_purple_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_purple_diamond_1-lvl3" filter="shop-team_purple_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_purple_gold_1-lvl2" filter="shop-team_purple_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_purple_gold_1-lvl3" filter="shop-team_purple_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_purple_gold_1-lvl4" filter="shop-team_purple_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_purple_iron_1-lvl2" filter="shop-team_purple_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_purple_iron_1-lvl3" filter="shop-team_purple_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_purple_iron_1-lvl4" filter="shop-team_purple_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_purple_iron_2-lvl2" filter="shop-team_purple_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_purple_iron_2-lvl3" filter="shop-team_purple_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_purple_iron_2-lvl4" filter="shop-team_purple_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_red_diamond_1-lvl1" filter="shop-team_red_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_red_diamond_1-lvl2" filter="shop-team_red_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_red_diamond_1-lvl3" filter="shop-team_red_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_red_gold_1-lvl2" filter="shop-team_red_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_red_gold_1-lvl3" filter="shop-team_red_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_red_gold_1-lvl4" filter="shop-team_red_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_red_iron_1-lvl2" filter="shop-team_red_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_red_iron_1-lvl3" filter="shop-team_red_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_red_iron_1-lvl4" filter="shop-team_red_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_red_iron_2-lvl2" filter="shop-team_red_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_red_iron_2-lvl3" filter="shop-team_red_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_red_iron_2-lvl4" filter="shop-team_red_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_silver_diamond_1-lvl1" filter="shop-team_silver_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_silver_diamond_1-lvl2" filter="shop-team_silver_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_silver_diamond_1-lvl3" filter="shop-team_silver_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_silver_gold_1-lvl2" filter="shop-team_silver_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_silver_gold_1-lvl3" filter="shop-team_silver_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_silver_gold_1-lvl4" filter="shop-team_silver_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_silver_iron_1-lvl2" filter="shop-team_silver_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_silver_iron_1-lvl3" filter="shop-team_silver_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_silver_iron_1-lvl4" filter="shop-team_silver_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_silver_iron_2-lvl2" filter="shop-team_silver_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_silver_iron_2-lvl3" filter="shop-team_silver_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_silver_iron_2-lvl4" filter="shop-team_silver_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_white_diamond_1-lvl1" filter="shop-team_white_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_white_diamond_1-lvl2" filter="shop-team_white_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_white_diamond_1-lvl3" filter="shop-team_white_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_white_gold_1-lvl2" filter="shop-team_white_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_white_gold_1-lvl3" filter="shop-team_white_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_white_gold_1-lvl4" filter="shop-team_white_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_white_iron_1-lvl2" filter="shop-team_white_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_white_iron_1-lvl3" filter="shop-team_white_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_white_iron_1-lvl4" filter="shop-team_white_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_white_iron_2-lvl2" filter="shop-team_white_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_white_iron_2-lvl3" filter="shop-team_white_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_white_iron_2-lvl4" filter="shop-team_white_iron_2-lvl4"/>
+			<item material="diamond" name="`b`lDiamond Spawner: I" price="5" currency="diamond" action="upg-team_yellow_diamond_1-lvl1" filter="shop-team_yellow_diamond_1-lvl1"/>
+			<item material="diamond" name="`b`lDiamond Spawner: II" price="20" currency="diamond" action="upg-team_yellow_diamond_1-lvl2" filter="shop-team_yellow_diamond_1-lvl2"/>
+			<item material="diamond" name="`b`lDiamond Spawner: III" price="10" currency="diamond" action="upg-team_yellow_diamond_1-lvl3" filter="shop-team_yellow_diamond_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: II" price="20" currency="gold ingot" action="upg-team_yellow_gold_1-lvl2" filter="shop-team_yellow_gold_1-lvl2"/>
+			<item material="gold ingot" name="`6`lGold Spawner: III" price="10" currency="diamond" action="upg-team_yellow_gold_1-lvl3" filter="shop-team_yellow_gold_1-lvl3"/>
+			<item material="gold ingot" name="`6`lGold Spawner: IV" price="25" currency="diamond" action="upg-team_yellow_gold_1-lvl4" filter="shop-team_yellow_gold_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: II" price="20" currency="iron ingot" action="upg-team_yellow_iron_1-lvl2" filter="shop-team_yellow_iron_1-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: III" price="20" currency="gold ingot" action="upg-team_yellow_iron_1-lvl3" filter="shop-team_yellow_iron_1-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #1: IV" price="50" currency="gold ingot" action="upg-team_yellow_iron_1-lvl4" filter="shop-team_yellow_iron_1-lvl4"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: II" price="20" currency="iron ingot" action="upg-team_yellow_iron_2-lvl2" filter="shop-team_yellow_iron_2-lvl2"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: III" price="20" currency="gold ingot" action="upg-team_yellow_iron_2-lvl3" filter="shop-team_yellow_iron_2-lvl3"/>
+			<item material="iron ingot" name="`7`lIron Spawner #2: IV" price="50" currency="gold ingot" action="upg-team_yellow_iron_2-lvl4" filter="shop-team_yellow_iron_2-lvl4"/>
+        </category>
+    </shop>
+</shops>
+<!-- ResourceSpawners -->
+<spawners player-region="everywhere">
+    <spawner spawn-region="team-blue-generator-diamond-1" delay="10s" filter="spawner-team_blue_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-diamond-1" delay="5s" filter="spawner-team_blue_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-diamond-1" delay="2.5s" filter="spawner-team_blue_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-gold-1" delay="5s" filter="spawner-team_blue_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-gold-1" delay="3.5s" filter="spawner-team_blue_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-gold-1" delay="2s" filter="spawner-team_blue_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-gold-1" delay="1s" filter="spawner-team_blue_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-1" delay="1s" filter="spawner-team_blue_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-1" delay="0.75s" filter="spawner-team_blue_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-1" delay="0.5s" filter="spawner-team_blue_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-1" delay="0.25s" filter="spawner-team_blue_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-2" delay="1s" filter="spawner-team_blue_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-2" delay="0.75s" filter="spawner-team_blue_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-2" delay="0.5s" filter="spawner-team_blue_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-blue-generator-iron-2" delay="0.25s" filter="spawner-team_blue_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-diamond-1" delay="10s" filter="spawner-team_cyan_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-diamond-1" delay="5s" filter="spawner-team_cyan_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-diamond-1" delay="2.5s" filter="spawner-team_cyan_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-gold-1" delay="5s" filter="spawner-team_cyan_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-gold-1" delay="3.5s" filter="spawner-team_cyan_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-gold-1" delay="2s" filter="spawner-team_cyan_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-gold-1" delay="1s" filter="spawner-team_cyan_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-1" delay="1s" filter="spawner-team_cyan_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-1" delay="0.75s" filter="spawner-team_cyan_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-1" delay="0.5s" filter="spawner-team_cyan_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-1" delay="0.25s" filter="spawner-team_cyan_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-2" delay="1s" filter="spawner-team_cyan_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-2" delay="0.75s" filter="spawner-team_cyan_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-2" delay="0.5s" filter="spawner-team_cyan_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-cyan-generator-iron-2" delay="0.25s" filter="spawner-team_cyan_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-diamond-1" delay="10s" filter="spawner-team_gray_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-diamond-1" delay="5s" filter="spawner-team_gray_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-diamond-1" delay="2.5s" filter="spawner-team_gray_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-gold-1" delay="5s" filter="spawner-team_gray_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-gold-1" delay="3.5s" filter="spawner-team_gray_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-gold-1" delay="2s" filter="spawner-team_gray_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-gold-1" delay="1s" filter="spawner-team_gray_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-1" delay="1s" filter="spawner-team_gray_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-1" delay="0.75s" filter="spawner-team_gray_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-1" delay="0.5s" filter="spawner-team_gray_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-1" delay="0.25s" filter="spawner-team_gray_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-2" delay="1s" filter="spawner-team_gray_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-2" delay="0.75s" filter="spawner-team_gray_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-2" delay="0.5s" filter="spawner-team_gray_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-gray-generator-iron-2" delay="0.25s" filter="spawner-team_gray_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-diamond-1" delay="10s" filter="spawner-team_green_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-diamond-1" delay="5s" filter="spawner-team_green_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-diamond-1" delay="2.5s" filter="spawner-team_green_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-gold-1" delay="5s" filter="spawner-team_green_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-gold-1" delay="3.5s" filter="spawner-team_green_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-gold-1" delay="2s" filter="spawner-team_green_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-gold-1" delay="1s" filter="spawner-team_green_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-1" delay="1s" filter="spawner-team_green_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-1" delay="0.75s" filter="spawner-team_green_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-1" delay="0.5s" filter="spawner-team_green_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-1" delay="0.25s" filter="spawner-team_green_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-2" delay="1s" filter="spawner-team_green_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-2" delay="0.75s" filter="spawner-team_green_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-2" delay="0.5s" filter="spawner-team_green_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-green-generator-iron-2" delay="0.25s" filter="spawner-team_green_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-diamond-1" delay="10s" filter="spawner-team_lime_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-diamond-1" delay="5s" filter="spawner-team_lime_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-diamond-1" delay="2.5s" filter="spawner-team_lime_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-gold-1" delay="5s" filter="spawner-team_lime_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-gold-1" delay="3.5s" filter="spawner-team_lime_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-gold-1" delay="2s" filter="spawner-team_lime_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-gold-1" delay="1s" filter="spawner-team_lime_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-1" delay="1s" filter="spawner-team_lime_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-1" delay="0.75s" filter="spawner-team_lime_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-1" delay="0.5s" filter="spawner-team_lime_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-1" delay="0.25s" filter="spawner-team_lime_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-2" delay="1s" filter="spawner-team_lime_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-2" delay="0.75s" filter="spawner-team_lime_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-2" delay="0.5s" filter="spawner-team_lime_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-lime-generator-iron-2" delay="0.25s" filter="spawner-team_lime_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-diamond-1" delay="10s" filter="spawner-team_orange_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-diamond-1" delay="5s" filter="spawner-team_orange_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-diamond-1" delay="2.5s" filter="spawner-team_orange_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-gold-1" delay="5s" filter="spawner-team_orange_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-gold-1" delay="3.5s" filter="spawner-team_orange_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-gold-1" delay="2s" filter="spawner-team_orange_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-gold-1" delay="1s" filter="spawner-team_orange_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-1" delay="1s" filter="spawner-team_orange_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-1" delay="0.75s" filter="spawner-team_orange_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-1" delay="0.5s" filter="spawner-team_orange_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-1" delay="0.25s" filter="spawner-team_orange_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-2" delay="1s" filter="spawner-team_orange_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-2" delay="0.75s" filter="spawner-team_orange_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-2" delay="0.5s" filter="spawner-team_orange_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-orange-generator-iron-2" delay="0.25s" filter="spawner-team_orange_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-diamond-1" delay="10s" filter="spawner-team_pink_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-diamond-1" delay="5s" filter="spawner-team_pink_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-diamond-1" delay="2.5s" filter="spawner-team_pink_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-gold-1" delay="5s" filter="spawner-team_pink_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-gold-1" delay="3.5s" filter="spawner-team_pink_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-gold-1" delay="2s" filter="spawner-team_pink_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-gold-1" delay="1s" filter="spawner-team_pink_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-1" delay="1s" filter="spawner-team_pink_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-1" delay="0.75s" filter="spawner-team_pink_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-1" delay="0.5s" filter="spawner-team_pink_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-1" delay="0.25s" filter="spawner-team_pink_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-2" delay="1s" filter="spawner-team_pink_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-2" delay="0.75s" filter="spawner-team_pink_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-2" delay="0.5s" filter="spawner-team_pink_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-pink-generator-iron-2" delay="0.25s" filter="spawner-team_pink_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-diamond-1" delay="10s" filter="spawner-team_purple_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-diamond-1" delay="5s" filter="spawner-team_purple_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-diamond-1" delay="2.5s" filter="spawner-team_purple_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-gold-1" delay="5s" filter="spawner-team_purple_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-gold-1" delay="3.5s" filter="spawner-team_purple_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-gold-1" delay="2s" filter="spawner-team_purple_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-gold-1" delay="1s" filter="spawner-team_purple_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-1" delay="1s" filter="spawner-team_purple_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-1" delay="0.75s" filter="spawner-team_purple_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-1" delay="0.5s" filter="spawner-team_purple_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-1" delay="0.25s" filter="spawner-team_purple_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-2" delay="1s" filter="spawner-team_purple_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-2" delay="0.75s" filter="spawner-team_purple_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-2" delay="0.5s" filter="spawner-team_purple_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-purple-generator-iron-2" delay="0.25s" filter="spawner-team_purple_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-diamond-1" delay="10s" filter="spawner-team_red_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-diamond-1" delay="5s" filter="spawner-team_red_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-diamond-1" delay="2.5s" filter="spawner-team_red_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-gold-1" delay="5s" filter="spawner-team_red_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-gold-1" delay="3.5s" filter="spawner-team_red_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-gold-1" delay="2s" filter="spawner-team_red_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-gold-1" delay="1s" filter="spawner-team_red_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-1" delay="1s" filter="spawner-team_red_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-1" delay="0.75s" filter="spawner-team_red_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-1" delay="0.5s" filter="spawner-team_red_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-1" delay="0.25s" filter="spawner-team_red_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-2" delay="1s" filter="spawner-team_red_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-2" delay="0.75s" filter="spawner-team_red_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-2" delay="0.5s" filter="spawner-team_red_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-red-generator-iron-2" delay="0.25s" filter="spawner-team_red_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-diamond-1" delay="10s" filter="spawner-team_silver_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-diamond-1" delay="5s" filter="spawner-team_silver_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-diamond-1" delay="2.5s" filter="spawner-team_silver_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-gold-1" delay="5s" filter="spawner-team_silver_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-gold-1" delay="3.5s" filter="spawner-team_silver_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-gold-1" delay="2s" filter="spawner-team_silver_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-gold-1" delay="1s" filter="spawner-team_silver_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-1" delay="1s" filter="spawner-team_silver_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-1" delay="0.75s" filter="spawner-team_silver_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-1" delay="0.5s" filter="spawner-team_silver_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-1" delay="0.25s" filter="spawner-team_silver_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-2" delay="1s" filter="spawner-team_silver_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-2" delay="0.75s" filter="spawner-team_silver_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-2" delay="0.5s" filter="spawner-team_silver_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-silver-generator-iron-2" delay="0.25s" filter="spawner-team_silver_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-diamond-1" delay="10s" filter="spawner-team_white_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-diamond-1" delay="5s" filter="spawner-team_white_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-diamond-1" delay="2.5s" filter="spawner-team_white_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-gold-1" delay="5s" filter="spawner-team_white_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-gold-1" delay="3.5s" filter="spawner-team_white_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-gold-1" delay="2s" filter="spawner-team_white_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-gold-1" delay="1s" filter="spawner-team_white_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-1" delay="1s" filter="spawner-team_white_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-1" delay="0.75s" filter="spawner-team_white_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-1" delay="0.5s" filter="spawner-team_white_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-1" delay="0.25s" filter="spawner-team_white_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-2" delay="1s" filter="spawner-team_white_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-2" delay="0.75s" filter="spawner-team_white_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-2" delay="0.5s" filter="spawner-team_white_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-white-generator-iron-2" delay="0.25s" filter="spawner-team_white_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-diamond-1" delay="10s" filter="spawner-team_yellow_diamond_1-lvl1">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-diamond-1" delay="5s" filter="spawner-team_yellow_diamond_1-lvl2">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-diamond-1" delay="2.5s" filter="spawner-team_yellow_diamond_1-lvl3">
+        <item amount="1" material="diamond"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-gold-1" delay="5s" filter="spawner-team_yellow_gold_1-lvl1">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-gold-1" delay="3.5s" filter="spawner-team_yellow_gold_1-lvl2">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-gold-1" delay="2s" filter="spawner-team_yellow_gold_1-lvl3">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-gold-1" delay="1s" filter="spawner-team_yellow_gold_1-lvl4">
+        <item amount="1" material="gold ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-1" delay="1s" filter="spawner-team_yellow_iron_1-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-1" delay="0.75s" filter="spawner-team_yellow_iron_1-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-1" delay="0.5s" filter="spawner-team_yellow_iron_1-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-1" delay="0.25s" filter="spawner-team_yellow_iron_1-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-2" delay="1s" filter="spawner-team_yellow_iron_2-lvl1">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-2" delay="0.75s" filter="spawner-team_yellow_iron_2-lvl2">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-2" delay="0.5s" filter="spawner-team_yellow_iron_2-lvl3">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+    <spawner spawn-region="team-yellow-generator-iron-2" delay="0.25s" filter="spawner-team_yellow_iron_2-lvl4">
+        <item amount="1" material="iron ingot"/>
+    </spawner>
+</spawners>
+<projectiles>
+    <projectile id="throwable-fireball" name="Fireball" projectile="Fireball" click="right" velocity="0.8" damage="4" cooldown="2s"/>
+</projectiles>
+<tnt>
+    <instantignite>on</instantignite>
+    <licensing>false</licensing>
+    <friendly-defuse>false</friendly-defuse>
+    <fuse>3s</fuse>
+    <yield>1</yield>
+    <power>4.0</power>
+</tnt>
+<disabledamage>
+    <damage ally="true" self="false" enemy="false" other="false">block explosion</damage>
+</disabledamage>
+<teams>
+    <team id="team-blue" color="blue" max="2">Blue</team>
+    <team id="team-purple" color="dark_purple" dye-color="magenta" max="2">Purple</team>
+    <team id="team-silver" color="gray" dye-color="silver" max="2">Gray</team>
+    <team id="team-orange" color="gold" dye-color="orange" max="2">Orange</team>
+	<team id="team-cyan" color="dark_aqua" dye-color="cyan" max="2">Cyan</team>
+	<team id="team-lime" color="green" dye-color="lime" max="2">Lime</team>
+	<team id="team-red" color="red" max="2">Red</team>
+	<team id="team-white" color="white" max="2">White</team>
+	<team id="team-gray" color="dark_gray" dye-color="gray" max="2">Black</team>
+	<team id="team-pink" color="light_purple" dye-color="pink" max="2">Pink</team>
+	<team id="team-yellow" color="yellow" dye-color="yellow" max="2">Yellow</team>
+	<team id="team-green" color="dark_green" dye-color="green" max="2">Green</team>
+</teams>
+<spawns>
+    <!-- TODO mejorar yaws -->
+    <spawn team="team-blue" kit="default" region="team-blue-spawn" yaw="-298"/>
+    <spawn team="team-purple" kit="default" region="team-purple-spawn" yaw="-303"/>
+    <spawn team="team-silver" kit="default" region="team-silver-spawn" yaw="90"/>
+	<spawn team="team-orange" kit="default" region="team-orange-spawn" yaw="-308"/>
+    <spawn team="team-cyan" kit="default" region="team-cyan-spawn" yaw="-90"/>
+	<spawn team="team-lime" kit="default" region="team-lime-spawn" yaw="-90"/>
+	<spawn team="team-red" kit="default" region="team-red-spawn" yaw="-90"/>
+	<spawn team="team-white" kit="default" region="team-white-spawn" yaw="-90"/>
+	<spawn team="team-gray" kit="default" region="team-gray-spawn" yaw="-90"/>
+	<spawn team="team-pink" kit="default" region="team-pink-spawn" yaw="-204"/>
+	<spawn team="team-yellow" kit="default" region="team-yellow-spawn" yaw="-218"/>
+	<spawn team="team-green" kit="default" region="team-green-spawn" yaw="-90"/>
+    <default region="obs-spawn"/>
+</spawns>
+<regions>
+    <!-- Spawns -->
+    <point id="team-blue-spawn">67,63,-66.5</point>
+    <point id="team-purple-spawn">23.5,63,-92</point>
+    <point id="team-silver-spawn">-35,63,-92</point>
+	<point id="team-orange-spawn">-78,63,-64</point>
+    <point id="team-cyan-spawn">-102.5,63,-25.5</point>
+	<point id="team-lime-spawn">-104.5,63,32.5</point>
+	<point id="team-red-spawn">-79.5,63,77</point>
+	<point id="team-white-spawn">-40.5,63,101.5</point>
+	<point id="team-gray-spawn">16.5,63,102.5</point> <!-- Negro -->
+	<point id="team-pink-spawn">61.5,63,78.5</point>
+	<point id="team-yellow-spawn">88.5,63,38.5</point>
+	<point id="team-green-spawn">88,63,-19</point>
+	<point id="obs-spawn">-10.5,143,0</point>
+	<!-- Eggs -->
+	<union id="team-eggs">
+		<block id="team-blue-egg">55,64,-64</block>
+		<block id="team-purple-egg">12,64,-89</block>
+		<block id="team-silver-egg">-46,64,-89</block>
+		<block id="team-orange-egg">-89,64,-61</block>
+		<block id="team-cyan-egg">-102,64,-16</block>
+		<block id="team-lime-egg">-102,64,42</block>
+		<block id="team-red-egg">-76,64,87</block>
+		<block id="team-white-egg">-31,64,98</block>
+		<block id="team-gray-egg">27,64,98</block> <!-- Negro -->
+		<block id="team-pink-egg">58,64,68</block>
+		<block id="team-yellow-egg">84,64,26</block>
+		<block id="team-green-egg">84,64,-32</block>
+	</union>
+	<union id="generators">
+		<!-- GLOBAL (Middle) generators -->
+		<point id="global-diamond-1">-10.5,120.0,-0.5</point>
+		<point id="global-diamond-2">0.5,59.0,-6.5</point>
+		<point id="global-diamond-3">-14.5,59.0,13.5</point>
+		<point id="global-iron-1">5.5,72.0,1.5</point>
+		<point id="global-iron-2">-29.5,69.0,3.5</point>
+		<point id="global-gold-1">-9.5,60.0,-6.5</point>
+		<point id="global-gold-2">-3.5,59.0,13.5</point>
+		<!-- Blue generators locations -->
+		<point id="team-blue-generator-iron-1">75.5,64.0,-72.5</point>
+		<point id="team-blue-generator-iron-2">64.5,64.0,-72.5</point>
+		<point id="team-blue-generator-gold-1">70.5,64.0,-76.5</point>
+		<point id="team-blue-generator-diamond-1">58.5,69.0,-74.5</point>
+		<!-- Purple generators locations -->
+		<point id="team-purple-generator-iron-1">32.5,64.0,-97.5</point>
+		<point id="team-purple-generator-iron-2">21.5,64.0,-97.5</point>
+		<point id="team-purple-generator-gold-1">27.5,64.0,-101.5</point>
+		<point id="team-purple-generator-diamond-1">15.5,69.0,-99.5</point>
+		<!-- Silver generators locations -->
+		<point id="team-silver-generator-iron-1">-25.5,64.0,-97.5</point>
+		<point id="team-silver-generator-iron-2">-36.5,64.0,-97.5</point>
+		<point id="team-silver-generator-gold-1">-30.5,64.0,-101.5</point>
+		<point id="team-silver-generator-diamond-1">-42.5,69.0,-99.5</point>
+		<!-- Orange generators locations -->
+		<point id="team-orange-generator-iron-1">-68.5,64.0,-69.5</point>
+		<point id="team-orange-generator-iron-2">-79.5,64.0,-69.5</point>
+		<point id="team-orange-generator-gold-1">-73.5,64.0,-73.5</point>
+		<point id="team-orange-generator-diamond-1">-85.5,69.0,-71.5</point>
+		<!-- Cyan generators locations -->
+		<point id="team-cyan-generator-iron-1">-110.5,64.0,-35.5</point>
+		<point id="team-cyan-generator-iron-2">-110.5,64.0,-24.5</point>
+		<point id="team-cyan-generator-gold-1">-114.5,64.0,-30.5</point>
+		<point id="team-cyan-generator-diamond-1">-112.5,69.0,-18.5</point>
+		<!-- Lime generators locations -->
+		<point id="team-lime-generator-iron-1">-110.5,64.0,22.5</point>
+		<point id="team-lime-generator-iron-2">-110.5,64.0,33.5</point>
+		<point id="team-lime-generator-gold-1">-114.5,64.0,27.5</point>
+		<point id="team-lime-generator-diamond-1">-112.5,69.0,39.5</point>
+		<!-- Red generators locations -->
+		<point id="team-red-generator-iron-1">-84.5,64.0,67.5</point>
+		<point id="team-red-generator-iron-2">-84.5,64.0,78.5</point>
+		<point id="team-red-generator-gold-1">-88.5,64.0,72.5</point>
+		<point id="team-red-generator-diamond-1">-86.5,69.0,84.5</point>
+		<!-- White generators locations -->
+		<point id="team-white-generator-iron-1">-50.5,64.0,107.5</point>
+		<point id="team-white-generator-iron-2">-39.5,64.0,107.5</point>
+		<point id="team-white-generator-gold-1">-45.5,64.0,111.5</point>
+		<point id="team-white-generator-diamond-1">-33.5,69.0,109.5</point>
+		<!-- Black generators locations -->
+		<point id="team-gray-generator-iron-1">7.5,64.0,107.5</point>
+		<point id="team-gray-generator-iron-2">18.5,64.0,107.5</point>
+		<point id="team-gray-generator-gold-1">12.5,64.0,111.5</point>
+		<point id="team-gray-generator-diamond-1">24.5,69.0,109.5</point>
+		<!-- Pink generators locations -->
+		<point id="team-pink-generator-iron-1">67.5,64.0,88.5</point>
+		<point id="team-pink-generator-iron-2">67.5,64.0,77.5</point>
+		<point id="team-pink-generator-gold-1">71.5,64.0,83.5</point>
+		<point id="team-pink-generator-diamond-1">69.5,69.0,71.5</point>
+		<!-- Yellow generators locations -->
+		<point id="team-yellow-generator-iron-1">93.5,64.0,46.5</point>
+		<point id="team-yellow-generator-iron-2">93.5,64.0,35.5</point>
+		<point id="team-yellow-generator-gold-1">97.5,64.0,41.5</point>
+		<point id="team-yellow-generator-diamond-1">95.5,69.0,29.5</point>
+		<!-- Green generators locations -->
+		<point id="team-green-generator-iron-1">93.5,64.0,-11.5</point>
+		<point id="team-green-generator-iron-2">93.5,64.0,-22.5</point>
+		<point id="team-green-generator-gold-1">97.5,64.0,-16.5</point>
+		<point id="team-green-generator-diamond-1">95.5,69.0,-28.5</point>
+	</union>
+</regions>
+<!-- TODO check material with dragon_egg -->
+<destroyables required="false" repairable="false" show="true" sparks="false" material="obsidian"> <!-- completion="25%" -->
+    <destroyable name="§9Blue §9Egg" owner="team-blue" region="team-blue-egg" id="team-blue-egg-broken" scoreboard-filter="team-blue-scoreboard-filter"/>
+	<destroyable name="§5Purple §5Egg" owner="team-purple" region="team-purple-egg" id="team-purple-egg-broken" scoreboard-filter="team-purple-scoreboard-filter"/>
+	<destroyable name="§7Gray §7Egg" owner="team-silver" region="team-silver-egg" id="team-silver-egg-broken" scoreboard-filter="team-silver-scoreboard-filter"/>
+	<destroyable name="§6Orange §6Egg" owner="team-orange" region="team-orange-egg" id="team-orange-egg-broken" scoreboard-filter="team-orange-scoreboard-filter"/>
+	<destroyable name="§3Cyan §3Egg" owner="team-cyan" region="team-cyan-egg" id="team-cyan-egg-broken" scoreboard-filter="team-cyan-scoreboard-filter"/>
+	<destroyable name="§aLime §aEgg" owner="team-lime" region="team-lime-egg" id="team-lime-egg-broken" scoreboard-filter="team-lime-scoreboard-filter"/>
+	<destroyable name="§cRed §cEgg" owner="team-red" region="team-red-egg" id="team-red-egg-broken" scoreboard-filter="team-red-scoreboard-filter"/>
+	<destroyable name="§fWhite §fEgg" owner="team-white" region="team-white-egg" id="team-white-egg-broken" scoreboard-filter="team-white-scoreboard-filter"/>
+	<destroyable name="§8Black §8Egg" owner="team-gray" region="team-gray-egg" id="team-gray-egg-broken" scoreboard-filter="team-gray-scoreboard-filter"/>
+	<destroyable name="§dPink §dEgg" owner="team-pink" region="team-pink-egg" id="team-pink-egg-broken" scoreboard-filter="team-pink-scoreboard-filter"/>
+	<destroyable name="§eYellow §eEgg" owner="team-yellow" region="team-yellow-egg" id="team-yellow-egg-broken" scoreboard-filter="team-yellow-scoreboard-filter"/>
+	<destroyable name="§2Green §2Egg" owner="team-green" region="team-green-egg" id="team-green-egg-broken" scoreboard-filter="team-green-scoreboard-filter"/>
+</destroyables>
+<shopkeepers>
+    <shopkeepers name="`bShop" shop="item-shop">
+		<shopkeeper yaw="87">69.5,63,-65.5</shopkeeper> <!-- Blue -->
+		<shopkeeper yaw="90">26.5,63,-90.5</shopkeeper> <!-- Purple -->
+		<shopkeeper yaw="90">-31.5,63,-90.5</shopkeeper> <!-- Silver/Gray -->
+		<shopkeeper yaw="90">-74.5,63,-62.5</shopkeeper> <!-- Orange -->
+		<shopkeeper yaw="0">-103.5,63,-29.5</shopkeeper> <!-- Cyan -->
+		<shopkeeper yaw="0">-103.5,63,28.5</shopkeeper> <!-- Lime -->
+		<shopkeeper yaw="0">-77.5,63,73.5</shopkeeper> <!-- Red -->
+        <shopkeeper yaw="263">-44.5,63,100.5</shopkeeper> <!-- White -->
+		<shopkeeper yaw="269">13.5,63,100.5</shopkeeper> <!-- Dark Gray -->
+		<shopkeeper yaw="180">60.5,63,82.5</shopkeeper> <!-- Pink -->
+		<shopkeeper yaw="180">86.5,63,40.5</shopkeeper> <!-- Yellow -->
+		<shopkeeper yaw="180">86.5,63,-17.5</shopkeeper> <!-- Green -->
+    </shopkeepers>
+</shopkeepers>
+<maxbuildheight>131</maxbuildheight>
+</map>
