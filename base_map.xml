@@ -1,0 +1,287 @@
+<map proto="1.5.0">
+<!-- EggWars Base Template for PGM (use with eggwars_button_generators.py) -->
+<version>1.0.0</version>
+<name>MAP_NAME</name>
+<objective>Destroy the enemy teams' egg and eliminate them before they get to yours.</objective>
+<gamemode>bedwars</gamemode>
+<game>EggWars</game>
+<created>2026-01-01</created>
+<respawn auto="true" delay="5s"/>
+<time>50m</time>
+<authors>
+    <author contribution="Original map">MineLC Build Team</author>
+    <author uuid="a0959060-0a7c-40a1-8e3c-ceb2a4a31867" contribution="Layout, XML"/> <!-- ElBuenAnvita -->
+</authors>
+
+<blitz filter="blitz-conditions" join-filter="joining-filter" scoreboard-filter="blitz-conditions">
+    <lives>1</lives>
+    <broadcastLives>false</broadcastLives>
+</blitz>
+
+<kits>
+    <kit id="default" reset-ender-pearls="true">
+        <effect duration="4s" amplifier="5">damage_resistance</effect>
+    </kit>
+    <kit id="fireball" deduct-items="false">
+        <item projectile="throwable-fireball" grenade="true" grenade-power="1.15" material="fireball" name="`rFireball"/>
+    </kit>
+</kits>
+
+<actions>
+    <!-- Sudden Death & Egg Destroyed messages -->
+    <action id="sudden-death" expose="true" filter="sudden-death-unstarted" scope="match">
+        <set var="sudden_death_variable" value="1"/>
+    </action>
+    <trigger action="sudden-death" scope="match">
+        <filter>
+            <time>29m</time>
+        </filter>
+    </trigger>
+    <trigger scope="match">
+        <filter>
+            <after message="`cSudden Death `rwill Begin In {0}" duration="60s" filter="sudden-death-counting"/>
+        </filter>
+        <action>
+            <message id="sudden-death-title" fade-in="0.5s" stay="2s" fade-out="0.5s">
+                <title>`cSUDDEN `cDEATH!</title>
+                <subtitle>`fYou `fcan `fno `flonger `frespawn.</subtitle>
+            </message>
+            <set var="sudden_death_variable" value="2"/>
+            <fill region="team-eggs" material="air" events="true"/>
+        </action>
+    </trigger>
+    <message id="destroy-title" fade-in="0.5s" stay="2s" fade-out="0.5s">
+        <title>`cEGG `cDESTROYED!</title>
+        <subtitle>`fYou `fcan `fno `flonger `frespawn.</subtitle>
+    </message>
+    <trigger filter="egg-destroy-message" trigger="destroy-title" scope="player"/>
+
+    <!-- ==================== PASTE: ACTIONS ==================== -->
+</actions>
+
+<variables>
+    <variable id="sudden_death_variable" scope="match"/>
+
+    <!-- ==================== PASTE: VARIABLES ==================== -->
+</variables>
+
+<filters>
+    <!-- ==================== PASTE: FILTERS ==================== -->
+
+    <!-- Sudden Death & Egg Destruction Filters (add/remove teams to match <teams>) -->
+    <all id="egg-destroy-message">
+        <filter id="egg-destruction"/>
+        <not>
+            <filter id="sudden-death-enabled"/>
+        </not>
+    </all>
+    <variable id="sudden-death-unstarted" var="sudden_death_variable">0</variable>
+    <variable id="sudden-death-counting" var="sudden_death_variable">1</variable>
+    <variable id="sudden-death-enabled" var="sudden_death_variable">2</variable>
+    <any id="blitz-conditions">
+        <any id="egg-destruction">
+            <all>
+                <team>team-blue</team>
+                <completed>team-blue-egg-broken</completed>
+            </all>
+            <all>
+                <team>team-red</team>
+                <completed>team-red-egg-broken</completed>
+            </all>
+        </any>
+        <time>30m</time>
+    </any>
+    <not id="joining-filter">
+        <any>
+            <completed>team-blue-egg-broken</completed>
+            <completed>team-red-egg-broken</completed>
+        </any>
+    </not>
+    <not id="team-blue-scoreboard-filter">
+        <completed>team-blue-egg-broken</completed>
+    </not>
+    <not id="team-red-scoreboard-filter">
+        <completed>team-red-egg-broken</completed>
+    </not>
+
+    <!-- Original Map Block Protection -->
+    <deny id="original-block-protection-filter">
+        <blocks region="original-block-protection">
+            <not>
+                <any>
+                    <material>air</material>
+                    <material>water</material>
+                    <material>stationary water</material>
+                    <material>yellow flower</material>
+                    <material>red rose</material>
+                    <material>red mushroom</material>
+                    <material>brown mushroom</material>
+                    <material>double plant</material>
+                    <material>long grass</material>
+                    <material>dead bush</material>
+                </any>
+            </not>
+        </blocks>
+    </deny>
+</filters>
+
+<shops>
+    <shop id="item-shop" name="Items">
+        <category id="blocks" name="`aBlocks" material="brick">
+            <item material="sandstone" amount="2" price="1" currency="iron ingot" color="white"/>
+            <item material="stained glass" team-color="true" amount="1" price="1" currency="iron ingot" color="white"/>
+            <item material="glowstone" amount="1" price="2" currency="iron ingot" color="white"/>
+            <item material="obsidian" amount="1" price="10" currency="gold ingot" color="gold"/>
+        </category>
+        <category id="melee" name="`aMelee" material="gold sword">
+            <item material="wood sword" unbreakable="false" amount="1" price="5" currency="iron ingot" color="white"/>
+            <item material="stone sword" unbreakable="false" amount="1" price="32" currency="iron ingot" color="white"/>
+            <item material="iron sword" unbreakable="false" amount="1" price="16" currency="gold ingot" color="gold"/>
+            <item material="diamond sword" unbreakable="false" amount="1" price="12" currency="diamond" color="aqua"/>
+            <item material="stick" name="`r`bKnockback Stick" enchantment="knockback:1" amount="1" price="10" currency="gold ingot" color="gold"/>
+        </category>
+        <category id="armor" name="`aArmor" material="iron chestplate">
+            <item material="leather helmet" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot"/>
+            <item material="leather chestplate" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot"/>
+            <item material="leather leggings" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot"/>
+            <item material="leather boots" team-color="true" unbreakable="false" amount="1" price="1" currency="iron ingot"/>
+            <item material="chainmail helmet" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot"/>
+            <item material="chainmail chestplate" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot"/>
+            <item material="chainmail leggings" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot"/>
+            <item material="chainmail boots" team-color="true" unbreakable="false" amount="1" price="10" currency="gold ingot"/>
+            <item material="iron helmet" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+            <item material="iron chestplate" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+            <item material="iron leggings" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+            <item material="iron boots" team-color="true" unbreakable="false" amount="1" price="5" currency="diamond" color="aqua"/>
+        </category>
+        <category id="food" name="`aFood" material="rabbit stew">
+            <item material="carrot item" amount="1" price="1" currency="iron ingot" color="white"/>
+            <item material="cooked beef" amount="1" price="5" currency="iron ingot" color="white"/>
+            <item material="cake" amount="1" price="12" currency="iron ingot" color="white"/>
+            <item material="golden apple" amount="1" price="2" currency="gold ingot" color="gold"/>
+            <item material="golden apple" amount="1" price="32" currency="diamond" color="aqua"/>
+        </category>
+        <category id="tools" name="`aTools" material="gold pickaxe">
+            <item material="stone pickaxe" enchantment="efficiency:1" amount="1" price="10" currency="iron ingot" color="white"/>
+            <item material="iron pickaxe" enchantment="efficiency:1" amount="1" price="3" currency="gold ingot" color="gold"/>
+            <item material="diamond pickaxe" enchantment="efficiency:1" amount="1" price="10" currency="gold ingot" color="gold"/>
+            <item material="diamond pickaxe" enchantment="efficiency:3" amount="1" price="10" currency="diamond" color="aqua"/>
+        </category>
+        <category id="ranged" name="`aRanged" material="bow">
+            <item material="arrow" amount="5" price="2" currency="gold ingot" color="gold"/>
+            <item material="bow" amount="1" price="8" currency="diamond" color="aqua"/>
+            <item material="bow" amount="1" enchantment="punch:1" price="12" currency="diamond" color="aqua"/>
+            <item material="bow" amount="1" enchantment="power:1" price="15" currency="diamond" color="aqua"/>
+        </category>
+        <category id="potions" name="`aPotions" material="brewing stand item">
+            <item material="potion" name="`r`fSpeed II (0:45)" damage="2" amount="1" price="1" currency="emerald" color="dark green">
+                <effect duration="45s" amplifier="2">speed</effect>
+            </item>
+            <item material="potion" name="`r`fJump Boost V (0:45)" damage="11" amount="1" price="1" currency="emerald" color="dark green">
+                <effect duration="45s" amplifier="5">jump_boost</effect>
+            </item>
+            <item material="potion" name="`r`fInvisibility (0:30)" damage="14" amount="1" price="2" currency="emerald" color="dark green">
+                <effect duration="30s">invisibility</effect>
+            </item>
+        </category>
+        <category id="utilities" name="`aUtilities" material="tnt">
+            <item material="chest" amount="1" price="1" currency="gold ingot" color="gold"/>
+            <item material="fireball" name="`r`fFireball" lore="`7Right-click to launch! Great for|`7knocking off enemies walking on|`7thin bridges." price="40" currency="iron ingot" kit="fireball" color="white"/>
+            <item material="tnt" lore="`7Instantly ignites once placed." amount="1" price="5" currency="gold ingot" color="gold"/>
+            <item material="ender pearl" lore="`7The quickest way to invade enemy bases." amount="1" price="10" currency="diamond" color="aqua"/>
+        </category>
+    </shop>
+</shops>
+
+<spawners player-region="everywhere">
+    <!-- ==================== PASTE: SPAWNERS ==================== -->
+</spawners>
+
+<projectiles>
+    <projectile id="throwable-fireball" name="Fireball" projectile="Fireball" click="right" velocity="0.8" damage="4" cooldown="2s"/>
+</projectiles>
+
+<tnt>
+    <instantignite>on</instantignite>
+    <licensing>false</licensing>
+    <friendly-defuse>false</friendly-defuse>
+    <fuse>3s</fuse>
+    <yield>1</yield>
+    <power>4.0</power>
+</tnt>
+
+<disabledamage>
+    <damage ally="true" self="false" enemy="false" other="false">block explosion</damage>
+</disabledamage>
+
+<teams>
+    <!-- Define your teams here -->
+    <team id="team-blue" color="blue" max="2">Blue</team>
+    <team id="team-red" color="red" max="2">Red</team>
+</teams>
+
+<spawns>
+    <spawn team="team-blue" kit="default" region="team-blue-spawn" yaw="0"/>
+    <spawn team="team-red" kit="default" region="team-red-spawn" yaw="0"/>
+    <default region="obs-spawn"/>
+</spawns>
+
+<regions>
+    <!-- ==================== PASTE: REGIONS ==================== -->
+
+    <!-- Spawns -->
+    <point id="team-blue-spawn">0.5,64,0.5</point>
+    <point id="team-red-spawn">0.5,64,0.5</point>
+    <point id="obs-spawn">0.5,100,0.5</point>
+
+    <!-- Eggs -->
+    <union id="team-eggs">
+        <block id="team-blue-egg">0,64,0</block>
+        <block id="team-red-egg">0,64,0</block>
+    </union>
+
+    <!-- Generators (Naming format required by eggwars_button_generators.py) -->
+    <union id="generators">
+        <!-- Middle / Global generators: global-{material}-{num} -->
+        <point id="global-diamond-1">0.5,64.0,0.5</point>
+        <point id="global-gold-1">0.5,64.0,0.5</point>
+        <point id="global-iron-1">0.5,64.0,0.5</point>
+
+        <!-- Team generators: team-{color}-generator-{material}-{num} -->
+        <point id="team-blue-generator-iron-1">0.5,64.0,0.5</point>
+        <point id="team-blue-generator-gold-1">0.5,64.0,0.5</point>
+        <point id="team-blue-generator-diamond-1">0.5,64.0,0.5</point>
+
+        <point id="team-red-generator-iron-1">0.5,64.0,0.5</point>
+        <point id="team-red-generator-gold-1">0.5,64.0,0.5</point>
+        <point id="team-red-generator-diamond-1">0.5,64.0,0.5</point>
+    </union>
+
+    <!-- Original Map Block Protection (adjust min/max cuboid to wrap your entire map) -->
+    <cuboid id="original-block-protection" min="-150,0,-150" max="150,140,150"/>
+    <apply block="original-block-protection-filter" message="You can only modify blocks placed by a player!">
+        <region>
+            <negative>
+                <region id="team-eggs"/>
+            </negative>
+        </region>
+    </apply>
+</regions>
+
+<destroyables required="false" repairable="false" show="true" sparks="false" material="obsidian">
+    <destroyable name="§9Blue §9Egg" owner="team-blue" region="team-blue-egg" id="team-blue-egg-broken" scoreboard-filter="team-blue-scoreboard-filter"/>
+    <destroyable name="§cRed §cEgg" owner="team-red" region="team-red-egg" id="team-red-egg-broken" scoreboard-filter="team-red-scoreboard-filter"/>
+</destroyables>
+
+<shopkeepers>
+    <shopkeepers name="`bShop" shop="item-shop">
+        <shopkeeper yaw="0">0.5,64,0.5</shopkeeper> <!-- Blue -->
+        <shopkeeper yaw="0">0.5,64,0.5</shopkeeper> <!-- Red -->
+    </shopkeepers>
+</shopkeepers>
+
+<maxbuildheight>131</maxbuildheight>
+<world>
+    <timeset>6000</timeset>
+</world>
+</map>
