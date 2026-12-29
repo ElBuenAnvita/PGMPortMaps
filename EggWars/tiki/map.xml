@@ -772,6 +772,71 @@
         <set var="team_yellow_iron_2" value="4"/>
         <sound key="entity.player.levelup" volume="1" pitch="1"/>
     </action>
+    <!-- PILOT TEST: Button upgrade for Blue Iron #1 (75, 64, -73) -->
+    <trigger scope="player" filter="btn-blue-iron-1-pressed">
+        <action filter="looking-at-btn-blue-iron-1">
+            <!-- Descending order so a single press never chains two upgrades -->
+            <action filter="spawner-team_blue_iron_1-lvl4">
+                <message actionbar="`7Iron Generator #1: `a`lMAX LEVEL (IV)"/>
+                <sound key="entity.villager.no" volume="1" pitch="1"/>
+            </action>
+            <action filter="spawner-team_blue_iron_1-lvl3">
+                <take-payment currency="gold ingot" price="50">
+                    <success-action>
+                        <action id="upg-team_blue_iron_1-lvl4"/>
+                        <message actionbar="`aUpgraded Iron Generator #1 to `f`lLevel IV`a!"/>
+                    </success-action>
+                    <fail-action>
+                        <message actionbar="`cNeed `650 Gold Ingots `cto upgrade Iron Generator #1 to Level IV!"/>
+                        <sound key="entity.villager.no" volume="1" pitch="1"/>
+                    </fail-action>
+                </take-payment>
+            </action>
+            <action filter="spawner-team_blue_iron_1-lvl2">
+                <take-payment currency="gold ingot" price="20">
+                    <success-action>
+                        <action id="upg-team_blue_iron_1-lvl3"/>
+                        <message actionbar="`aUpgraded Iron Generator #1 to `f`lLevel III`a!"/>
+                    </success-action>
+                    <fail-action>
+                        <message actionbar="`cNeed `620 Gold Ingots `cto upgrade Iron Generator #1 to Level III!"/>
+                        <sound key="entity.villager.no" volume="1" pitch="1"/>
+                    </fail-action>
+                </take-payment>
+            </action>
+            <action filter="spawner-team_blue_iron_1-lvl1">
+                <take-payment currency="iron ingot" price="20">
+                    <success-action>
+                        <action id="upg-team_blue_iron_1-lvl2"/>
+                        <message actionbar="`aUpgraded Iron Generator #1 to `f`lLevel II`a!"/>
+                    </success-action>
+                    <fail-action>
+                        <message actionbar="`cNeed `f20 Iron Ingots `cto upgrade Iron Generator #1 to Level II!"/>
+                        <sound key="entity.villager.no" volume="1" pitch="1"/>
+                    </fail-action>
+                </take-payment>
+            </action>
+        </action>
+    </trigger>
+    <trigger scope="player">
+        <filter>
+            <pulse period="1.5s" duration="0.1s" filter="all(near-btn-blue-iron-1, not(btn-blue-iron-1-pressed))"/>
+        </filter>
+        <action>
+            <action filter="spawner-team_blue_iron_1-lvl1">
+                <message actionbar="`f`lIron Generator #1 `8| `7Lv. 1 `8| `ePress button: `f20 Iron `7(Lv. 2)"/>
+            </action>
+            <action filter="spawner-team_blue_iron_1-lvl2">
+                <message actionbar="`f`lIron Generator #1 `8| `7Lv. 2 `8| `ePress button: `620 Gold `7(Lv. 3)"/>
+            </action>
+            <action filter="spawner-team_blue_iron_1-lvl3">
+                <message actionbar="`f`lIron Generator #1 `8| `7Lv. 3 `8| `ePress button: `650 Gold `7(Lv. 4)"/>
+            </action>
+            <action filter="spawner-team_blue_iron_1-lvl4">
+                <message actionbar="`f`lIron Generator #1 `8| `a`lMAX LEVEL (IV)"/>
+            </action>
+        </action>
+    </trigger>
 </actions>
 <variables>
 	<variable id="sudden_death_variable" scope="match"/>
@@ -829,6 +894,21 @@
 	<variable id="global_generator" scope="match" default="1"/>
 </variables>
 <filters>
+	<!-- PILOT TEST: Button upgrade filters -->
+	<any id="button-pressed">
+		<material>stone button:8</material>
+		<material>stone button:9</material>
+		<material>stone button:10</material>
+		<material>stone button:11</material>
+		<material>stone button:12</material>
+		<material>stone button:13</material>
+	</any>
+	<offset id="btn-blue-iron-1-pressed" vector="75,64,-73" filter="button-pressed"/>
+	<all id="looking-at-btn-blue-iron-1">
+		<variable scope="player" value="player.target_x">75</variable>
+		<variable scope="player" value="player.target_y">64</variable>
+		<variable scope="player" value="player.target_z">-73</variable>
+	</all>
 	<!-- Resource generator upgrades (global) -->
 	<variable id="global-generator-lv1" var="global_generator">1</variable>
 	<variable id="global-generator-lv2" var="global_generator">2</variable>
@@ -2517,6 +2597,8 @@
     <default region="obs-spawn"/>
 </spawns>
 <regions>
+    <!-- PILOT TEST: Proximity region for Blue Iron #1 button -->
+    <cuboid id="near-btn-blue-iron-1" min="73,63,-75" max="78,66,-70"/>
     <!-- Bases -->
     <cuboid id="team-blue-base" min="112,37,-56" max="43,103,-83"/>
     <cuboid id="team-cyan-base" min="-96,37,-42" max="-122,103,1"/>
