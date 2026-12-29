@@ -784,6 +784,7 @@
                 <take-payment currency="gold ingot" price="50">
                     <success-action>
                         <action id="upg-team_blue_iron_1-lvl4"/>
+                        <sound preset="ALERT" volume="1" pitch="1.6"/>
                         <message actionbar="`aUpgraded Iron Generator #1 to `f`lLevel IV`a!"/>
                     </success-action>
                     <fail-action>
@@ -796,6 +797,7 @@
                 <take-payment currency="gold ingot" price="20">
                     <success-action>
                         <action id="upg-team_blue_iron_1-lvl3"/>
+                        <sound preset="ALERT" volume="1" pitch="1.6"/>
                         <message actionbar="`aUpgraded Iron Generator #1 to `f`lLevel III`a!"/>
                     </success-action>
                     <fail-action>
@@ -808,6 +810,7 @@
                 <take-payment currency="iron ingot" price="20">
                     <success-action>
                         <action id="upg-team_blue_iron_1-lvl2"/>
+                        <sound preset="ALERT" volume="1" pitch="1.6"/>
                         <message actionbar="`aUpgraded Iron Generator #1 to `f`lLevel II`a!"/>
                     </success-action>
                     <fail-action>
